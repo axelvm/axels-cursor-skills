@@ -1,0 +1,21 @@
+{
+  "name": "axels-cursor-skills",
+  "owner": {
+    "name": "Axel Vanet-Mas"
+  },
+  "metadata": {
+    "description": "Skills et commandes Cursor : feature TDD et design-with-ai."
+  },
+  "plugins": [
+    {
+      "name": "feature-par-ia",
+      "source": "feature-par-ia",
+      "description": "Feature de bout en bout en TDD, documentation Obsidian et gates humaines."
+    },
+    {
+      "name": "design-with-ai",
+      "source": "design-with-ai",
+      "description": "Conçoit un design, maquette Figma, plan de développement, puis code."
+    }
+  ]
+}

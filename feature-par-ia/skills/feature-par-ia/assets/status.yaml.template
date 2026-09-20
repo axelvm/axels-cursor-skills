@@ -1,0 +1,13 @@
+feature: {{featureName}}
+title: {{featureTitle}}
+phase: describe
+current_step: null
+steps: []
+logic_files: []
+unit_test_files: []
+automated_tests: []
+commands:
+  build: null
+  unit: null
+  integration: null
+notes: []

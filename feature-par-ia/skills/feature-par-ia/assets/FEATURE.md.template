@@ -1,0 +1,25 @@
+# {{featureTitle}}
+
+## Résumé
+
+{{resume}}
+
+### Points principaux
+
+{{points}}
+
+### Découpage
+
+{{decoupage}}
+
+## Features liées
+
+Aucune feature liée identifiée.
+
+## Tests fonctionnels E2E
+
+{{testsFonctionnelsPlaceholder}}
+
+## Tests unitaires
+
+Aucun fichier n'est encore testé unitairement.

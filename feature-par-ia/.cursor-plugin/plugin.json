@@ -1,0 +1,9 @@
+{
+  "name": "feature-par-ia",
+  "description": "Développe une feature de bout en bout en TDD avec documentation et gates humaines.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Axel Vanet-Mas"
+  },
+  "keywords": ["tdd", "feature", "obsidian", "tests"]
+}

@@ -1,0 +1,43 @@
+# {{designTitle}}
+
+## Inputs
+
+- Type : {{designType}}
+- Exemples : {{exemples}}
+- Contenu : {{contenu}}
+
+## Ambiance
+
+- Couleurs :
+- Composants UI :
+- Animations :
+- Type de scroll :
+- Organisation de la page :
+
+## Éléments à modifier
+
+| Zone / élément | Source d’inspiration | Ce qu’on reprend | Ce qu’on change | Doute |
+| --- | --- | --- | --- | --- |
+| _à remplir_ | | | | |
+
+## Particularités
+
+_Pour une création : lister ici. Pour une inspiration : renvoyer au tableau._
+
+## Questions ouvertes
+
+- …
+
+## Figma
+
+- URL :
+- fileKey :
+- Frames :
+
+## Plan de développement
+
+_À rédiger en mode Plan, après validation Figma._
+
+## Décisions
+
+- …

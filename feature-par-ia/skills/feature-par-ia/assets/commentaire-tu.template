@@ -1,0 +1,7 @@
+/**
+ * Titre : {{titre}}
+ * Description : On teste {{featureOuEtape}}. On exerce {{comportement}}.
+ *   On s'attend à {{attendu}}.
+ * Input : {{etatInitialEtAction}}
+ * Output attendu : {{resultatObservable}}
+ */

@@ -1,0 +1,9 @@
+{
+  "name": "design-with-ai",
+  "description": "Conçoit un design (inspiration ou création), maquette Figma, plan, puis code.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Axel Vanet-Mas"
+  },
+  "keywords": ["design", "figma", "ui", "landing"]
+}

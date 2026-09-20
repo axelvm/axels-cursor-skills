@@ -1,0 +1,8 @@
+design: {{designName}}
+title: {{designTitle}}
+type: {{designType}}
+phase: init
+figma_url: null
+file_key: null
+examples: []
+notes: []
