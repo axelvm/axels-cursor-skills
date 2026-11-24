@@ -1,7 +1,8 @@
 # Rédaction des tests fonctionnels
 
 Ces tests sont d'abord **pour un humain**. Ils vivent dans le document
-de feature. Les tests automatisés n'arrivent qu'après GATE_FUNC.
+de feature. Les fichiers TU et TE2E n'arrivent qu'après GATE_TESTS,
+dans WRITE_TESTS, avant le build de l'étape.
 
 ## Structure imposée (ne pas s'en écarter)
 
@@ -55,19 +56,27 @@ déborde de l'étape, signale-le et propose de l'ajouter au découpage
 - Copier-coller le même test en changeant un mot.
 - Tester deux comportements indépendants dans un seul cas : scinde.
 
-## Lien avec les tests automatisés (après GATE_FUNC)
+## Lien avec les fichiers de tests (après GATE_TESTS)
 
-- Un fichier ou un `it(...)` par test fonctionnel.
+WRITE_TESTS matérialise les deux listes validées, avant BUILD_STEP :
+
+- Un fichier ou un `it(...)` par TE2E.
 - **Même titre** que dans le document.
-- Ajoute sous le test documenté la ligne `_Automatisé : \`chemin\``.
-- Le test automatisé échoue tant que le métier n'est pas là. Ne le skip
-  pas, ne le marque pas `todo` une fois l'étape en LOOP_BUILD.
+- Ajoute sous le TE2E documenté la ligne `_Automatisé : \`chemin\``.
+- Le TE2E automatisé échoue tant que le métier n'est pas là. Ne le skip
+  pas, ne le marque pas `todo` une fois l'étape en BUILD_STEP.
+- Les TU validés dans la 4ᵉ partie deviennent les fichiers de TU, avec
+  le commentaire fonctionnel. Eux aussi échouent tant que BUILD_STEP
+  n'a pas remplacé les stubs.
 
-## Lien avec les TU (phase TDD_SCAFFOLD)
+## Lien avec les TU (phase SPEC, puis WRITE_TESTS)
 
-Les TU ne remplacent pas ces tests. Un TU cible une unité de logique ;
-le test fonctionnel cible un comportement utilisateur / métier de bout
-en bout (même s'il est encore étroit, à l'échelle de l'étape).
+Les TU ne remplacent pas les TE2E. Un TU cible une unité de logique ;
+le TE2E cible un comportement utilisateur / métier de bout en bout
+(même s'il est encore étroit, à l'échelle de l'étape).
+
+En SPEC, les TU sont rédigés dans le document pour être validés avec
+les TE2E. Leurs fichiers n'existent qu'à partir de WRITE_TESTS.
 
 Si un comportement n'a de sens qu'au niveau d'une fonction pure, il
 va dans les TU et dans la 4ᵉ partie du document, pas dans les E2E.

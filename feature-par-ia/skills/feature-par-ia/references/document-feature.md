@@ -79,10 +79,10 @@ Regroupe par étape :
 Chaque test suit [tests-fonctionnels.md](tests-fonctionnels.md).
 
 N'écris les tests d'une étape **qu'après** GATE_DECOUPAGE, et seulement
-pour l'étape courante. Les étapes suivantes restent vides jusqu'à leur
-tour (`_Les tests de cette étape seront rédigés au moment venu._`).
+pour l'étape courante, en phase SPEC. Les étapes suivantes restent vides
+jusqu'à leur tour (`_Les tests de cette étape seront rédigés au moment venu._`).
 
-Quand un test automatisé existe, ajoute en italique sous le test :
+Quand WRITE_TESTS a créé le fichier automatisé, ajoute en italique sous le test :
 
 ```markdown
 _Automatisé : `tests/e2e/panier-achat/etape-1-ajouter-un-article.test.ts`_
@@ -95,21 +95,34 @@ H2 `## Tests unitaires`.
 Objectif : voir d'un coup ce qui est couvert unitairement, **par fichier
 de logique**, pas par framework.
 
+En SPEC, chaque TU est rédigé au même détail qu'un TE2E, pour être
+validé en GATE_TESTS avant tout fichier :
+
 ```markdown
 ### `src/cart/add-item.ts`
 
+#### Refuse un article sans identifiant
+
+- Description : …
+  - Input : …
+  - Output attendu : …
+```
+
+Dès WRITE_TESTS, ajoute sous ce bloc le tableau de recap du fichier
+(une ligne par cas, titre fonctionnel = nom du test) :
+
+```markdown
 | Test | Comportement couvert |
 | --- | --- |
-| refuse un article sans identifiant | rejet si `id` manquant |
-| ajoute un article déjà présent en incrémentant la quantité | quantité +1, pas de doublon de ligne |
+| Refuse un article sans identifiant | rejet si l'identifiant manque |
 ```
 
 Règles :
 
-- Un H3 par fichier de production testé (chemin repo).
-- Une ligne de tableau par cas de TU.
+- Un H3 par fichier de production prévu (chemin repo).
 - Le nom du test = titre fonctionnel (celui du commentaire dans le TU).
-- Mets à jour cette section **dès** TDD_SCAFFOLD, pas seulement à la fin.
+- La section est remplie **dès** SPEC. WRITE_TESTS y ajoute le chemin
+  du fichier de TU.
 - Si aucun TU n'existe encore : `Aucun fichier n'est encore testé unitairement.`
 
 ## Fichiers du dossier feature

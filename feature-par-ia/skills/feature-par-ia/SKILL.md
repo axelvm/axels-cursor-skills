@@ -1,9 +1,9 @@
 ---
 name: feature-par-ia
 description: >-
-  Développe une feature de bout en bout en TDD avec documentation Obsidian,
-  gates de validation humaine, tests fonctionnels E2E, tests unitaires, puis
-  boucle de build jusqu'au vert. Use when the user asks to create, implement,
+  Développe une feature de bout en bout en TDD avec documentation Obsidian.
+  Pour chaque étape : valider les TU et les TE2E, les écrire, puis builder
+  cette étape jusqu'au vert. Use when the user asks to create, implement,
   or develop a feature with AI, TDD, functional tests, or the feature-par-ia
   protocol; when they say "nouvelle feature", "crée une feature", "feature par IA",
   "implémente cette fonctionnalité", or invoke /feature-par-ia.
@@ -24,7 +24,7 @@ phase en cours :
 | --- | --- |
 | Document de feature | [references/document-feature.md](references/document-feature.md) |
 | Tests fonctionnels | [references/tests-fonctionnels.md](references/tests-fonctionnels.md) |
-| TDD + boucle de build | [references/boucle-tdd.md](references/boucle-tdd.md) |
+| Écriture des tests + build de l'étape | [references/boucle-tdd.md](references/boucle-tdd.md) |
 | Exemple rempli | [references/exemple-document.md](references/exemple-document.md) |
 
 Templates : [assets/FEATURE.md.template](assets/FEATURE.md.template),
@@ -54,11 +54,13 @@ du cwd, jamais le dossier du skill).
    expliquent le lien **dans le code** (fichiers, imports, données partagées).
 7. **Stop et attends** à chaque gate. N'enchaîne pas « pour avancer ».
    Un « ok », « valide », « continue », « go » explicite débloque la gate.
-8. Tant que l'utilisateur n'a pas validé les tests de l'étape, les fichiers
-   de logique restent des **stubs** (`not implemented` / `throw`). Pas de
-   code métier.
-9. Une étape n'est **finie** que si le build, les TU de l'étape et les tests
-   d'intégration/E2E automatisés de l'étape sont verts.
+8. Tant que l'utilisateur n'a pas validé les TU **et** les TE2E de l'étape,
+   aucun fichier de test et aucun fichier de logique n'existe pour cette
+   étape. Après la gate, WRITE_TESTS écrit ces tests (la logique reste des
+   stubs `not implemented` / `throw`). Le métier n'arrive qu'en BUILD_STEP.
+9. Une étape est **finie** quand son propre build, ses TU et ses TE2E
+   automatisés sont verts. Ce vert clôt l'étape. La phase DONE ne relance
+   aucun build et ne rejoue aucune étape.
 10. Mets à jour `status.yaml` à **chaque** changement de phase.
 11. Reprend une feature existante au lieu d'en recréer une si
     `docs/features/{{featureName}}/status.yaml` existe déjà.
@@ -70,17 +72,25 @@ INIT
   → DESCRIBE          (points fonctionnels + découpage en étapes)
   → GATE_DECOUPAGE    ★ stop — validation utilisateur
   → pour chaque étape :
-        FUNC_DOC      (tests fonctionnels humains dans le .md)
-        → GATE_FUNC   ★ stop — validation utilisateur
-        FUNC_AUTO     (tests E2E / intégration automatisés)
-        TDD_SCAFFOLD  (stubs de logique + TU commentés)
-        → GATE_TU     ★ stop — validation utilisateur
-        LOOP_BUILD    (implémenter → build → TU → intégration, jusqu'au vert)
-  → DONE
+        SPEC          (TE2E et TU de l'étape, dans le .md seulement)
+        → GATE_TESTS  ★ stop — validation des TU et des TE2E
+        WRITE_TESTS   (écrire les fichiers TU et TE2E de l'étape)
+        BUILD_STEP    (implémenter, puis builder cette étape jusqu'au vert)
+  → DONE              (aucun build, aucun rejeu des étapes)
 ```
 
-Phases `status.yaml` : `describe` | `gate_decoupage` | `func_doc` |
-`gate_func` | `func_auto` | `tdd_scaffold` | `gate_tu` | `loop_build` | `done`.
+Phases `status.yaml` : `describe` | `gate_decoupage` | `spec` |
+`gate_tests` | `write_tests` | `build_step` | `done`.
+
+Reprise d'un `status.yaml` encore sur l'ancien vocabulaire :
+
+| Ancienne phase | Reprise |
+| --- | --- |
+| `func_doc` | `spec` — complète les TU manquants dans le .md, puis gate |
+| `gate_func` | `gate_tests` — ajoute les TU au document s'ils manquent, re-gate les deux |
+| `func_auto`, `tdd_scaffold` | si la gate TU n'est pas passée : `gate_tests`, sans builder |
+| `gate_tu` | `gate_tests` — attends la validation, n'écris rien de plus |
+| `loop_build` | `build_step` de l'étape courante seulement |
 
 ## Reprise
 
@@ -136,12 +146,19 @@ modifier le découpage / fusionner des étapes / retirer une étape) via
 
 Annonce clairement : `Étape N/M — {{nom}}`.
 
-### FUNC_DOC
+### SPEC
 
 Charge [references/tests-fonctionnels.md](references/tests-fonctionnels.md).
 
-Pour **cette étape seulement**, rédige les tests fonctionnels E2E dans
-le document de feature, sous un titre d'étape. Structure imposée :
+Pour **cette étape seulement**, rédige dans le document, sans créer de
+fichier de test ni de fichier de logique :
+
+- les TE2E, sous un titre d'étape ;
+- les TU, dans la 4ᵉ partie (fichier de logique prévu → titre et
+  comportement). Chaque TU a titre, description, input, output attendu,
+  au même niveau de détail que les TE2E.
+
+Structure imposée pour chaque TE2E :
 
 ```markdown
 ### Titre du test
@@ -154,67 +171,63 @@ le document de feature, sous un titre d'étape. Structure imposée :
 Couvre le nominal, au moins un cas d'erreur / refus, et les bords
 évidents de l'étape. Pas de détails d'implémentation dans ces tests.
 
-`phase: gate_func`.
+`phase: gate_tests`.
 
-### GATE_FUNC ★
+### GATE_TESTS ★
 
-Montre uniquement les tests de **l'étape courante**. Attends la
-validation. Si l'utilisateur corrige, réécris puis re-gate.
+Montre ensemble, pour **l'étape courante** seulement :
 
-### FUNC_AUTO
+- chaque TE2E (titre, description, input, output attendu) ;
+- chaque TU (fichier prévu, titre, description, input, output attendu) ;
+- le lien TU ↔ TE2E quand il existe.
 
-Écris les tests automatisés qui matérialisent ces tests fonctionnels
-(Playwright, Cypress, tests d'intégration API, etc. selon le repo).
+Attends la validation des deux listes. Si l'utilisateur corrige, réécris
+puis re-gate. Aucun fichier de test, aucun stub, aucun build dans ce tour.
 
-- Suit les conventions du projet. Sinon :
-  `tests/e2e/{{featureName}}/etape-{{n}}-{{slug}}.test.*`
-- Un test automatisé ↔ un test fonctionnel documenté. Même titre.
-- Ils **échouent** tant que le métier n'existe pas. C'est voulu.
-- Enregistre les chemins dans `status.yaml` (`automated_tests`).
+### WRITE_TESTS
 
-### TDD_SCAFFOLD
+Uniquement après un « valide » sur GATE_TESTS. Charge
+[references/boucle-tdd.md](references/boucle-tdd.md).
 
-Charge [references/boucle-tdd.md](references/boucle-tdd.md).
+Écris les tests **de cette étape** :
 
-1. Crée les fichiers de logique **stubs** (signatures, types, exports
-   publics). Corps = `not implemented` / `throw`. Pas de métier.
-2. Crée les TU. Chaque test a un commentaire de descriptif fonctionnel
-   (titre, description, input, output attendu) **au-dessus** du cas.
-   Modèle : [assets/commentaire-tu.template](assets/commentaire-tu.template).
-3. Les TU échouent (stubs). C'est voulu.
-4. Mets à jour la 4ᵉ partie du document (fichier → liste des TU).
+1. Les TE2E automatisés (Playwright, Cypress, tests d'intégration API,
+   etc. selon le repo). Un cas ↔ un TE2E documenté. Même titre.
+   Chemin par défaut :
+   `tests/e2e/{{featureName}}/etape-{{n}}-{{slug}}.test.*`
+2. Les stubs de logique (signatures, types, exports). Corps =
+   `not implemented` / `throw`. Pas de métier.
+3. Les TU. Commentaire fonctionnel au-dessus de chaque cas, modèle
+   [assets/commentaire-tu.template](assets/commentaire-tu.template).
 
-`phase: gate_tu`.
+Les TU et les TE2E **échouent** (stubs). C'est voulu. Enregistre les
+chemins dans `status.yaml`. Passe à BUILD_STEP dans la foulée : l'écriture
+n'est pas une gate.
 
-### GATE_TU ★
+### BUILD_STEP (auto, plus de gate)
 
-Montre :
+Le build concerne **l'étape courante**. Il ne rejoue pas les étapes déjà
+`done` et il n'attend pas la fin de la feature.
 
-- les fichiers de logique créés (chemins)
-- chaque TU avec son commentaire fonctionnel
-- le mapping TU ↔ test fonctionnel quand il existe
-
-Attends la validation. Pas d'implémentation avant.
-
-### LOOP_BUILD (auto, plus de gate)
-
-1. Implémente le minimum pour faire passer les TU de l'étape.
-2. Lance le **build** de l'étape (script du projet : `build`, `tsc`,
-   `compile`, etc.). Si aucun build n'existe, lance au moins le
-   typecheck / la compilation des tests.
-3. Lance les **TU** de l'étape.
-4. Lance les **tests d'intégration / E2E automatisés** de l'étape.
-5. Si un de ces trois est rouge :
+1. Implémente le minimum pour faire passer les TU et les TE2E de l'étape.
+2. Lance le **build de l'étape** : la commande la plus étroite qui
+   compile ou typecheck les fichiers de cette étape et leurs tests.
+   Consigne-la dans `commands.build`. Le script `build` global du projet
+   n'est utilisé que s'il n'existe aucun build plus étroit.
+3. Lance les **TU** de l'étape (les fichiers de l'étape, pas la suite
+   entière).
+4. Lance les **TE2E** automatisés de l'étape.
+5. Si le build, un TU ou un TE2E de l'étape est rouge :
    - lis les erreurs
    - corrige **ou** pose une question si le besoin est ambigu
      (ne devine pas un métier non spécifié)
-   - relance depuis le build
-6. Plafonds : 8 itérations. Au-delà, stop et demande à l'utilisateur
+   - relance depuis le build de l'étape
+6. Plafond : 8 itérations. Au-delà, stop et demande à l'utilisateur
    (erreurs, hypothèses, options).
 7. Vert : marque l'étape `done` dans `status.yaml`, complète le recap
-   TU du document, passe à l'étape suivante (FUNC_DOC).
+   TU du document, passe à l'étape suivante (SPEC).
 
-Ne demande **pas** de validation humaine dans LOOP_BUILD, sauf question
+Ne demande **pas** de validation humaine dans BUILD_STEP, sauf question
 bloquante ou plafond atteint.
 
 ## Phase DONE
@@ -224,6 +237,8 @@ bloquante ou plafond atteint.
 2. `phase: done`, toutes les étapes `done`.
 3. Résume à l'utilisateur : comportement livré, chemins de docs, de
    tests, de code.
+4. Arrête-toi là. Chaque étape a déjà été buildée à son tour. DONE ne
+   lance pas de build du projet et ne rejoue pas les TU ni les TE2E.
 
 ## Communication pendant les gates
 

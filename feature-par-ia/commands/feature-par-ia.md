@@ -1,11 +1,11 @@
 ---
 name: feature-par-ia
-description: Développe une feature de bout en bout en TDD (document Obsidian, gates humaines, E2E, TU, boucle de build).
+description: Développe une feature de bout en bout en TDD (document Obsidian, gate TU+TE2E, écriture des tests, build de l'étape).
 ---
 
 # Feature par IA
 
-Développe une feature de bout en bout en TDD (document Obsidian, gates humaines, E2E, TU, boucle de build).
+Développe une feature de bout en bout en TDD. Pour chaque étape : valider les TU et les TE2E, les écrire, puis builder cette étape. Pas de build complet en fin de feature.
 
 Lis et suis **immédiatement** la skill `feature-par-ia` :
 

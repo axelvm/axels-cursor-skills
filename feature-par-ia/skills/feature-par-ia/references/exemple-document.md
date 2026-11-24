@@ -80,6 +80,17 @@ _Les tests de cette étape seront rédigés au moment venu._
 
 ### `src/cart/add-item.ts`
 
+_Fichier de TU : `src/cart/add-item.test.ts`_
+
+_Chaque ligne du tableau a son bloc titre / description / input / output. Un seul est déplié ici._
+
+#### Refuse un article sans identifiant
+
+- Description : on teste l'ajout au panier. Un article sans identifiant
+  est présenté ; l'ajout est rejeté et le panier ne change pas.
+  - Input : panier vide ; article { id: "", label: "Thé", quantity: 1 }.
+  - Output attendu : erreur métier « identifiant obligatoire » ; panier toujours vide.
+
 | Test | Comportement couvert |
 | --- | --- |
 | Ajoute une première ligne dans un panier vide | une ligne, quantité demandée |
