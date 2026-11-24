@@ -1,0 +1,37 @@
+---
+type: synthese-etudes
+sujet: {{sujet}}
+slug: {{etudeName}}
+date: {{date}}
+mode: {{mode}}
+sources_interrogees: {{sources}}
+n_etudes: {{nEtudes}}
+---
+
+# {{titre}}
+
+## Question
+
+{{question}}
+
+## Méthode de recherche
+
+{{methode}}
+
+## Points de convergence
+
+{{convergence}}
+
+## Désaccords / incertitudes
+
+{{desaccords}}
+
+## Études retenues
+
+{{etudesRetenues}}
+
+## Limites de cette revue
+
+{{limites}}
+
+_Revue de littérature, pas un conseil médical, juridique ou politique personnalisé._

@@ -1,0 +1,10 @@
+slug: {{etudeName}}
+title: {{titre}}
+phase: init
+mode: {{mode}}
+question: {{question}}
+domains: {{domains}}
+from_date: {{fromDate}}
+sources_used: []
+item_count: 0
+notes: []

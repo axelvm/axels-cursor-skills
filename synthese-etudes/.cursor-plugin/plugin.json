@@ -1,0 +1,9 @@
+{
+  "name": "synthese-etudes",
+  "description": "Recherche et résume des études officielles (science, médecine, politique) en notes Obsidian.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Axel Vanet-Mas"
+  },
+  "keywords": ["etudes", "openalex", "pubmed", "obsidian", "veille"]
+}

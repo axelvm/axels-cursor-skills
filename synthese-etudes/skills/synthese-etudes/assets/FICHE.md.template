@@ -1,0 +1,42 @@
+---
+type: fiche-etude
+parent: {{etudeName}}
+annee: {{annee}}
+statut: {{statut}}
+identifiants:
+  doi: {{doi}}
+  pmid: {{pmid}}
+  hal: {{hal}}
+source: {{source}}
+url: {{url}}
+---
+
+# {{titreOriginal}}
+
+**Référence** : {{reference}}
+
+- Type : {{typeEtude}}
+- Auteurs : {{auteurs}}
+- Année : {{annee}}
+- Source officielle : [{{source}}]({{url}})
+- DOI : {{doiLien}}
+
+## Résumé
+
+{{resume}}
+
+## Design / méthode
+
+{{methode}}
+
+## Résultats
+
+{{resultats}}
+
+## Limites et conflits d’intérêts
+
+{{limites}}
+
+## Lien avec la synthèse
+
+Retour : [[{{etudeName}}]]

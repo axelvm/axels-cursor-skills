@@ -4,7 +4,7 @@
     "name": "Axel Vanet-Mas"
   },
   "metadata": {
-    "description": "Skills et commandes Cursor : feature TDD et design-with-ai."
+    "description": "Skills et commandes Cursor : feature TDD, design, synthèse d’études et instanciation de sites."
   },
   "plugins": [
     {
@@ -16,6 +16,16 @@
       "name": "design-with-ai",
       "source": "design-with-ai",
       "description": "Conçoit un design, maquette Figma, plan de développement, puis code."
+    },
+    {
+      "name": "synthese-etudes",
+      "source": "synthese-etudes",
+      "description": "Recherche et résume des études officielles (science, médecine, politique) en notes Obsidian."
+    },
+    {
+      "name": "instanciate-website",
+      "source": "instanciate-website",
+      "description": "Instancie un site Next.js sur GitHub et Vercel (architecture Labo-galerie, Neon, Blob)."
     }
   ]
 }

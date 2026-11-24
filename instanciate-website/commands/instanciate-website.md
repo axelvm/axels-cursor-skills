@@ -1,0 +1,15 @@
+---
+name: instanciate-website
+description: Instancie un site Next.js sur GitHub et Vercel (architecture Labo-galerie, Neon, Blob).
+---
+
+# Instanciate website
+
+Instancie un site Next.js sur GitHub et Vercel (architecture Labo-galerie, Neon Postgres, Blob).
+
+Lis et suis **immédiatement** la skill `instanciate-website` :
+
+1. le `SKILL.md` de cette skill (plugin, ou `~/.cursor/skills/instanciate-website/SKILL.md`)
+2. sinon `.cursor/skills/instanciate-website/SKILL.md` si présent dans le projet
+
+Ne scaffold rien avant le brief (nom, description, style).

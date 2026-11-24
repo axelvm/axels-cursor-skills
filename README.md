@@ -8,8 +8,10 @@ Dépôt des skills et commandes Cursor personnelles. Un plugin par workflow, ins
 | --- | --- | --- |
 | [`feature-par-ia`](feature-par-ia/) | `/feature-par-ia` | Feature de bout en bout en TDD + docs Obsidian |
 | [`design-with-ai`](design-with-ai/) | `/design-with-ai` | Design (inspiration / création) → Figma → plan → code |
+| [`synthese-etudes`](synthese-etudes/) | `/synthese-etudes` | Études officielles (science, médecine, politique) → notes Obsidian |
+| [`instanciate-website`](instanciate-website/) | `/instanciate-website` | Site Next.js sur GitHub et Vercel (architecture Labo-galerie, Neon, Blob) |
 
-Les documents produits vont toujours dans **le projet courant** (`docs/features/…`, `docs/designs/…`), jamais dans ce dépôt.
+Les documents produits vont toujours dans **le projet courant** (`docs/features/…`, `docs/designs/…`, `docs/etudes/…`), jamais dans ce dépôt. `instanciate-website` crée le site dans `~/dev/<slug>`.
 
 ## Install sur tes machines
 
@@ -22,10 +24,14 @@ cd ~/dev/axels-cursor-skills
 Le script crée des liens :
 
 ```text
-~/.cursor/skills/feature-par-ia      → …/feature-par-ia/skills/feature-par-ia
-~/.cursor/skills/design-with-ai      → …/design-with-ai/skills/design-with-ai
-~/.cursor/commands/feature-par-ia.md → …/feature-par-ia/commands/feature-par-ia.md
-~/.cursor/commands/design-with-ai.md → …/design-with-ai/commands/design-with-ai.md
+~/.cursor/skills/feature-par-ia       → …/feature-par-ia/skills/feature-par-ia
+~/.cursor/skills/design-with-ai       → …/design-with-ai/skills/design-with-ai
+~/.cursor/skills/synthese-etudes      → …/synthese-etudes/skills/synthese-etudes
+~/.cursor/skills/instanciate-website  → …/instanciate-website/skills/instanciate-website
+~/.cursor/commands/feature-par-ia.md  → …/feature-par-ia/commands/feature-par-ia.md
+~/.cursor/commands/design-with-ai.md  → …/design-with-ai/commands/design-with-ai.md
+~/.cursor/commands/synthese-etudes.md → …/synthese-etudes/commands/synthese-etudes.md
+~/.cursor/commands/instanciate-website.md → …/instanciate-website/commands/instanciate-website.md
 ```
 
 Un fichier déjà présent est déplacé vers `~/.cursor/skill-backups/` avant le lien. Relance `./scripts/install.sh` après un `git pull` : les liens restent valides.

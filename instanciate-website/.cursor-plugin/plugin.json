@@ -1,0 +1,9 @@
+{
+  "name": "instanciate-website",
+  "description": "Instancie un site Next.js (architecture Labo-galerie) sur GitHub et Vercel, avec Neon Postgres et Blob.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Axel Vanet-Mas"
+  },
+  "keywords": ["nextjs", "vercel", "neon", "blob", "github", "scaffold"]
+}
