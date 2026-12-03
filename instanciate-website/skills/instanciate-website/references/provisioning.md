@@ -19,8 +19,12 @@ demande laquelle avant de créer le projet.
 
 ## GitHub
 
-Depuis le dossier du site, après le commit initial (lockfile inclus, `.env*`
-et `.vercel/` ignorés) :
+Le sous-agent du brief a en général déjà créé le dépôt et le remote
+`origin`. Si `git remote -v` montre ce dépôt, ne relance pas `gh repo create`.
+Pousse seulement les commits pas encore sur `origin`.
+
+Sinon, depuis le dossier du site, après le commit initial (lockfile inclus,
+`.env*` et `.vercel/` ignorés) :
 
 ```bash
 gh repo create <slug> --private --source=. --remote=origin --push

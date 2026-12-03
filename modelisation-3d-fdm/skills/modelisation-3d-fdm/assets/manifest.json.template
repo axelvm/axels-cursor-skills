@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "run_id": "{{runId}}",
+  "project": "{{projectName}}",
+  "spec_hash": null,
+  "model_hash": null,
+  "route": {
+    "engine": null,
+    "reason": null
+  },
+  "installation": {
+    "personal_folder": null,
+    "skill_path": null,
+    "skill_sha256": null
+  },
+  "approvals": [],
+  "events": [],
+  "costs": {
+    "execution": {
+      "llm_cost": null,
+      "mcp_cost": null,
+      "currency": "EUR"
+    },
+    "manufacturing_estimate": {
+      "mass_g": null,
+      "print_time_min": null,
+      "material_cost": null,
+      "machine_cost": null,
+      "energy_cost": null,
+      "currency": "EUR",
+      "estimation_method": null
+    }
+  },
+  "deliverables": []
+}

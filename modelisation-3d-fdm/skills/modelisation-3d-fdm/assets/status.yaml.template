@@ -1,0 +1,29 @@
+project: {{projectName}}
+title: {{projectTitle}}
+phase: init
+route:
+  engine: null
+  reason: null
+spec_hash: null
+model_hash: null
+approvals:
+  specification: pending
+  model: pending
+agents:
+  specification: null
+  modeling: null
+  bom: null
+  export_controls: null
+  assembly_notice: null
+  marketplace_visuals: null
+  marketplace_copy: null
+installation:
+  personal_folder: null
+marketplace:
+  status: null
+quality:
+  verdict: null
+  readiness: null
+blocking_errors: []
+warnings: []
+updated_at: null

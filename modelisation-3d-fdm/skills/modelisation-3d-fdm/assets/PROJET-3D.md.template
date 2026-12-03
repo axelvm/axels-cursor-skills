@@ -1,0 +1,62 @@
+# {{projectTitle}}
+
+## Demande brute
+
+{{rawRequest}}
+
+## Cahier des charges
+
+### Objectif
+
+_À compléter._
+
+### Hors-périmètre
+
+_À compléter._
+
+### Configuration FDM
+
+| Donnée | Valeur | Source | Confiance |
+| --- | --- | --- | --- |
+| Imprimante |  |  |  |
+| Volume utile |  |  |  |
+| Buse |  |  |  |
+| Matériau |  |  |  |
+| Slicer / profil |  |  |  |
+
+### Pièces et interfaces
+
+_À compléter._
+
+### Critères d'acceptation
+
+_À compléter._
+
+### Hypothèses et inconnues
+
+_À compléter._
+
+### Routage CAO
+
+_Moteur proposé, justification et éventuel contrat de transfert._
+
+## Plan de modélisation
+
+_À compléter après GATE_SPEC._
+
+## Contrôles et preuves
+
+_À compléter pendant CHECK_MODEL._
+
+## Livrables
+
+_À compléter après GATE_MODEL._
+
+## Marketplace
+
+_Canal cible, visuels, fiche produit, licence et état du paquet._
+
+## Décisions
+
+| Date | Gate | Décision | Empreinte |
+| --- | --- | --- | --- |

@@ -4,7 +4,7 @@
     "name": "Axel Vanet-Mas"
   },
   "metadata": {
-    "description": "Skills et commandes Cursor : feature TDD, design, synthèse d’études et instanciation de sites."
+    "description": "Skills Cursor : feature TDD, design, études, sites et modèles 3D FDM."
   },
   "plugins": [
     {
@@ -28,6 +28,7 @@
       "description": "Instancie un site Next.js sur GitHub et Vercel (architecture Labo-galerie, Neon, Blob)."
     },
     {
+<<<<<<< Updated upstream
       "name": "refactor-feature-driven",
       "source": "refactor-feature-driven",
       "description": "Refactore un projet vers une architecture feature-driven avec sous-agents en parallèle et validations par boutons."
@@ -36,6 +37,11 @@
       "name": "carto-projet",
       "source": "carto-projet",
       "description": "Cartographie un projet en features : graphe sans IA, puis /docs, puis E2E."
+=======
+      "name": "modelisation-3d-fdm",
+      "source": "modelisation-3d-fdm",
+      "description": "Conçoit des modèles FDM via Blender ou Fusion 360, puis produit exports, contrôles et plan PDF."
+>>>>>>> Stashed changes
     }
   ]
 }

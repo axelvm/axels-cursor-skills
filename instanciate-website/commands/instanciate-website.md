@@ -12,4 +12,4 @@ Lis et suis **immédiatement** la skill `instanciate-website` :
 1. le `SKILL.md` de cette skill (plugin, ou `~/.cursor/skills/instanciate-website/SKILL.md`)
 2. sinon `.cursor/skills/instanciate-website/SKILL.md` si présent dans le projet
 
-Ne scaffold rien avant le brief (nom, description, style).
+Ne scaffold rien avant le nom. Dès le nom, un sous-agent crée le squelette et le dépôt GitHub pendant les questions description, style et outils. Les MCP d’outils (Stripe, Better Auth, mailing, SMS) et Vercel attendent la réponse outils.

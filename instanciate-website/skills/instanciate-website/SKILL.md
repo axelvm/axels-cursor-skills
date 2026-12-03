@@ -13,42 +13,72 @@ description: >-
 
 Crée un projet Next.js prêt à coder, poussé sur GitHub et déployé sur Vercel.
 La base Neon et le Blob store existent. Le développeur n’a plus qu’à créer
-les variables d’environnement base de données et Google.
+les variables d’environnement encore absentes (base, Google, outils choisis).
 
-Ne commence aucun fichier avant le brief. Le site ne se crée **pas** dans
-ce dépôt de skills.
+Le site ne se crée **pas** dans ce dépôt de skills. Rien avant le **nom**.
+Le squelette et le dépôt GitHub partent ensuite, pendant les questions
+suivantes. Les SDK tiers, leurs MCP, Vercel, Neon et Blob attendent la
+réponse **outils**.
 
 Lis ce fichier, puis seulement la référence de l’étape en cours :
 
 | Étape | Fichier |
 | --- | --- |
+| Outils choisis (Stripe, auth, mail, SMS) | [references/outils-externes.md](references/outils-externes.md) |
 | Dossiers, Prisma, auth, noms | [references/architecture.md](references/architecture.md) |
-| GitHub, Vercel, Neon, Blob | [references/provisioning.md](references/provisioning.md) |
+| Vercel, Neon, Blob (GitHub déjà créé) | [references/provisioning.md](references/provisioning.md) |
 
 Modèles : [assets/schema.prisma](assets/schema.prisma),
 [assets/env.example](assets/env.example).
 
-## Brief — stop
+## Brief — une question, puis stop
 
-Pose **une** question, en français, avec ces trois demandes. N’invente rien.
+Pose **une** question, en français, puis termine le tour. N’invente rien.
+Le rappel développeur (pourquoi, quoi répondre) est dans le README du plugin.
+Texte à poser, dans cet ordre :
 
-1. **Nom** du projet (dépôt GitHub et projet Vercel).
-2. **Description brève** du site, pour écrire la page d’accueil.
-3. **Style** : couleurs, ambiance, ou URLs de sites de référence.
+1. **Nom** — « Quel est le nom du projet (dépôt GitHub et projet Vercel) ? Le dépôt sera privé, dans ~/dev/<slug>, sauf si tu indiques public, une organisation, ou un autre dossier vide. »
+2. **Description** — « Décris le site en quelques phrases : à qui il s’adresse, ce qu’il fait, et ce que la page d’accueil doit dire. Dans quelle langue ? »
+3. **Style** — « Quel style pour la page : des couleurs précises, une ambiance, ou des URLs de sites dont tu veux le rythme (pas une copie) ? »
+4. **Outils** — « Quels outils externes brancher (plusieurs possibles, ou aucun) ? Stripe ; Better Auth au-delà du bouton Google ; une API de mailing (nomme le fournisseur) ; une API de SMS (nomme le fournisseur). »
 
-Dépôt **privé** par défaut. Le développeur le dit dans la même réponse s’il
-le veut public. Dossier cible : `~/dev/<slug>`, sauf s’il donne un autre
-chemin vide.
+Pour la 4, si un outil de questions à choix existe, une question à choix
+multiples : Stripe, Better Auth, API de mailing, API de SMS, Aucun. Le
+fournisseur mail ou SMS se précise dans « Autre » ou au tour suivant.
+Sans fournisseur nommé, redemande avant d’installer.
 
-`<slug>` : minuscules, chiffres, tirets. Pas d’espace ni d’underscore.
+Dépôt **privé** par défaut. `<slug>` : minuscules, chiffres, tirets.
 
-Attends la réponse. Ensuite enchaîne jusqu’au compte-rendu final.
+## Sous-agent, en parallèle des questions
+
+Dès que tu poses la question 2, 3 ou 4, **un** sous-agent avance avec les
+réponses déjà là. Tu ne l’attends pas pour poser la question. Tu ne lances
+pas un second sous-agent sur le même dossier.
+
+`Task`, `subagent_type` `generalPurpose`, `run_in_background` true.
+S’il a fini, `resume` avec la suite. S’il tourne encore, laisse-le.
+
+| Déjà connu | Il fait |
+| --- | --- |
+| Nom | Dossier, squelette (section suivante), commit, dépôt GitHub. Pas Vercel. La page create-next-app reste tant que la description manque. |
+| Description | `app/page.tsx` (textes du brief, langue du brief). |
+| Style | `styles/globals.css` et l’import dans `app/layout.tsx`. |
+| Outils | Rien. Ce n’est pas lui. |
+
+Prompt : chemin absolu, slug, privé ou public, organisation, réponses déjà
+reçues, fichiers de skill à lire (`architecture.md`, `assets/`). Interdit
+dans ce prompt : MCP Stripe ou mail, `vercel`, Neon, Blob, secrets.
+
+Quand la réponse **outils** arrive : attends la fin de ce sous-agent, lis
+[references/outils-externes.md](references/outils-externes.md), appelle les
+MCP, puis seulement alors Vercel, Neon et Blob.
 
 ## Où écrire
 
 - Dossier vide dont le nom est déjà le slug → l’utiliser.
 - Sinon créer `~/dev/<slug>`.
-- Le dossier existe et n’est pas vide, ou le git a déjà un remote → stop.
+- Le dossier existait déjà, non vide, ou avec un remote, **avant** ce run → stop.
+- Le dossier que ce run vient de créer : le sous-agent continue dessus (page, puis style).
 - Jamais dans `axels-cursor-skills`, jamais un second remote.
 
 ## Squelette
@@ -108,7 +138,8 @@ Si `~/.cursor/rules/noms-fonctions-action.mdc` existe, copie-le dans
 - `lib/auth.ts` : better-auth, adaptateur Prisma PostgreSQL, Google
   uniquement quand `GOOGLE_CLIENT_ID` et `GOOGLE_CLIENT_SECRET` sont là.
   `baseURL` = `BETTER_AUTH_URL` ou `NEXT_PUBLIC_APP_URL`. Pas de secret en dur.
-  Pas d’e-mail / mot de passe (pas de Resend dans ce squelette).
+  Pas d’e-mail / mot de passe dans le squelette (pas de Resend ici). La
+  réponse outils peut l’ajouter ensuite, via la skill `auth`.
 - `lib/auth-client.ts` : `createAuthClient` depuis `better-auth/react`.
 - `app/api/auth/[...all]/route.ts` : `toNextJsHandler(auth)`.
 - `app/sign-in/page.tsx` : bouton « Continuer avec Google » qui appelle
@@ -138,14 +169,18 @@ Style, dans `styles/globals.css` (tokens `--background`, `--foreground`,
 
 Pas de thème Labo-galerie par défaut : le brief gagne.
 
-## Git puis cloud
+## Outils, build, puis cloud
 
-Suis [references/provisioning.md](references/provisioning.md) dans l’ordre :
-commit, GitHub, projet Vercel relié au dépôt, Neon, Blob, puis
-`BETTER_AUTH_SECRET` et les URL d’app.
+Le sous-agent a fait le commit et GitHub. Ne recrée pas le dépôt.
 
-Vérifie `npm run build` en local **avant** le push (sans `DATABASE_URL`).
+Après la réponse outils et la fin du sous-agent : suis
+[references/outils-externes.md](references/outils-externes.md), puis
+`npm run build` en local **avant** le prochain push (sans `DATABASE_URL`).
 Corrige jusqu’au vert. Ne pousse pas un build cassé.
+
+Puis [references/provisioning.md](references/provisioning.md) à partir du
+projet Vercel (le dépôt GitHub existe déjà) : Neon, Blob,
+`BETTER_AUTH_SECRET` et les URL d’app.
 
 ## Compte-rendu
 
@@ -157,7 +192,9 @@ Il ne reste qu’à créer les variables d’environnement :
 
 - base de données : `DATABASE_URL` (URL pooler Neon pour Prisma), si
   l’intégration ne l’a pas déjà posée ;
-- Google : `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`.
+- Google : `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` ;
+- chaque clé des outils choisis (Stripe, mailing, SMS) encore absente,
+  sous le nom posé dans `.env.example`.
 
 Si `BLOB_READ_WRITE_TOKEN` manque aussi, ajoute-le à cette liste. Ne le
 liste pas s’il est déjà là. Ne montre aucune valeur.
