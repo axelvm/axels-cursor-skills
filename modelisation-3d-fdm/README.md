@@ -6,7 +6,7 @@ modélisation, contrôles, exports STL/3MF et plan de montage PDF.
 - Skill : `skills/modelisation-3d-fdm/`
 - Commande : `/modelisation-3d-fdm`
 - Artefacts produits : `docs/modeles-3d/<slug>/`
-- Gates humaines : cahier des charges, puis modèle avant export
+- Gates humaines via `AskQuestion` (boutons) : cahier des charges, puis modèle avant export
 - Coûts : traces LLM/MCP séparées des estimations de fabrication
 - Sous-agents isolés : cahier des charges, modélisation, BOM, contrôles,
   notice, visuels marketplace et texte de fiche produit

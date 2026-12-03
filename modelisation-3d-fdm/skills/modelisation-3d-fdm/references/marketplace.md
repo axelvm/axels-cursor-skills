@@ -113,4 +113,5 @@ Pour distribuer la skill elle-même :
 3. vérifier que `source` pointe sur `modelisation-3d-fdm` ;
 4. tester `./scripts/install.sh --dry-run` ;
 5. incrémenter la version du plugin lors d'une publication ;
-6. ne publier qu'après validation du JSON, des liens et des fichiers référencés.
+6. ne publier qu'après `AskQuestion` (Publier / Ne pas publier) et
+   contrôle du JSON, des liens et des fichiers référencés.

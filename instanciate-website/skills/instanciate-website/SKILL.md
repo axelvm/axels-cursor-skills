@@ -33,19 +33,47 @@ Modèles : [assets/schema.prisma](assets/schema.prisma),
 
 ## Brief — une question, puis stop
 
-Pose **une** question, en français, puis termine le tour. N’invente rien.
-Le rappel développeur (pourquoi, quoi répondre) est dans le README du plugin.
-Texte à poser, dans cet ordre :
+Chaque question du brief passe par `AskQuestion` (boutons), jamais en
+texte libre dans le chat. Pose **une** question, en français, puis
+termine le tour. N’invente rien. Le rappel développeur est dans le
+README du plugin.
 
-1. **Nom** — « Quel est le nom du projet (dépôt GitHub et projet Vercel) ? Le dépôt sera privé, dans ~/dev/<slug>, sauf si tu indiques public, une organisation, ou un autre dossier vide. »
-2. **Description** — « Décris le site en quelques phrases : à qui il s’adresse, ce qu’il fait, et ce que la page d’accueil doit dire. Dans quelle langue ? »
-3. **Style** — « Quel style pour la page : des couleurs précises, une ambiance, ou des URLs de sites dont tu veux le rythme (pas une copie) ? »
-4. **Outils** — « Quels outils externes brancher (plusieurs possibles, ou aucun) ? Stripe ; Better Auth au-delà du bouton Google ; une API de mailing (nomme le fournisseur) ; une API de SMS (nomme le fournisseur). »
+Ordre :
 
-Pour la 4, si un outil de questions à choix existe, une question à choix
-multiples : Stripe, Better Auth, API de mailing, API de SMS, Aucun. Le
-fournisseur mail ou SMS se précise dans « Autre » ou au tour suivant.
-Sans fournisseur nommé, redemande avant d’installer.
+1. **Nom** — prompt : nom du projet (dépôt GitHub et projet Vercel).
+   Options : slug proposé s’il est évident, « Privé dans ~/dev/<slug> »,
+   « Public », « Autre » (org, dossier, nom).
+2. **Description** — prompt : à qui, quoi, page d’accueil, langue.
+   Options concrètes si le brief en donne, plus « Autre ».
+3. **Style** — prompt : couleurs, ambiance, ou URLs de rythme (pas une
+   copie). Options : « Couleurs précises », « Ambiance », « URLs »,
+   « Autre ».
+4. **Outils** — `allowMultiple: true` :
+
+```json
+{
+  "questions": [
+    {
+      "id": "outils",
+      "prompt": "Quels outils externes brancher ?",
+      "options": [
+        { "id": "stripe", "label": "Stripe" },
+        { "id": "better-auth", "label": "Better Auth (au-delà de Google)" },
+        { "id": "mailing", "label": "API de mailing" },
+        { "id": "sms", "label": "API de SMS" },
+        { "id": "aucun", "label": "Aucun" }
+      ],
+      "allowMultiple": true
+    }
+  ]
+}
+```
+
+Le fournisseur mail ou SMS se précise au tour suivant via `AskQuestion`
+(fournisseurs connus + « Autre »). Sans fournisseur nommé, redemande
+avant d’installer.
+
+Si `AskQuestion` est absent : stop, mêmes choix en liste numérotée.
 
 Dépôt **privé** par défaut. `<slug>` : minuscules, chiffres, tirets.
 

@@ -10,7 +10,7 @@ Ce qu'on designera par la suite devra correspondre en terme d'ambiance :
 - type de scroll
 - organisation de la page
 
-En cas de doutes sur l'implémentation, il faudra poser la question du choix du développeur pour s'assurer d'aller dans la bonne direction.
+En cas de doutes sur l'implémentation, `AskQuestion` avec options concrètes (choix du développeur). Jamais une question ouverte en chat.
 
 Les éléments à modifier seront listés dans un tableau du fichier de documentation.
 
@@ -31,5 +31,5 @@ Les éléments à modifier seront listés dans un tableau du fichier de document
 | Hero | url | … | … | non / question |
 ```
 
-Si une cellule **Doute** n’est pas « non », pose la question **avant**
+Si une cellule **Doute** n’est pas « non », `AskQuestion` **avant**
 GATE_BRIEF (ne devine pas).

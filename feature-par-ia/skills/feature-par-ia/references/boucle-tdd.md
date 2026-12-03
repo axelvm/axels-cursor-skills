@@ -20,7 +20,7 @@ Consigne les commandes exactes dans `status.yaml` (`commands.build`,
 `commands.unit`, `commands.integration`) dès WRITE_TESTS. Chaque commande
 vise les fichiers de l'étape courante.
 
-Si aucun runner n'existe, **demande** à l'utilisateur lequel utiliser
+Si aucun runner n'existe, `AskQuestion` (runners plausibles + « Autre »)
 avant d'en installer un. Ne flip pas un framework de test tout seul.
 
 ## WRITE_TESTS — fichiers de logique
@@ -86,7 +86,7 @@ du dépôt et ne rejouent pas les étapes déjà `done`.
 - Corrige le **code de production**, pas le test, sauf si le test
   contredit un TU ou un TE2E **déjà validé** (alors le test a tort :
   aligne-le et dis-le).
-- Si deux tests validés se contredisent : **stop**, pose la question.
+- Si deux tests validés se contredisent : **stop**, `AskQuestion`.
 
 ### TE2E invalides
 
@@ -95,11 +95,11 @@ du dépôt et ne rejouent pas les étapes déjà `done`.
 - Harness : corrige le test automatisé, pas le document fonctionnel.
 - Métier faux : corrige le code.
 - Si le test automatisé exige un comportement **absent** du document
-  validé : **stop**, pose la question. Reste dans le découpage validé.
+  validé : **stop**, `AskQuestion`. Reste dans le découpage validé.
 
 ### Questions nécessaires
 
-Pose une question (et stop la boucle) quand :
+`AskQuestion` (et stop la boucle) quand :
 
 - deux règles métier incompatibles
 - une donnée obligatoire n'existe nulle part (auth, tarif, identifiant)

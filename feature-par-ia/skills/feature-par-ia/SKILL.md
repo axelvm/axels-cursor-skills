@@ -53,7 +53,8 @@ du cwd, jamais le dossier du skill).
 6. Les features liées utilisent des wikilinks Obsidian `[[nom-feature]]` et
    expliquent le lien **dans le code** (fichiers, imports, données partagées).
 7. **Stop et attends** à chaque gate. N'enchaîne pas « pour avancer ».
-   Un « ok », « valide », « continue », « go » explicite débloque la gate.
+   Seul un clic sur un bouton `AskQuestion` débloque la gate (jamais un
+   « ok » / « valide » en texte libre).
 8. Tant que l'utilisateur n'a pas validé les TU **et** les TE2E de l'étape,
    aucun fichier de test et aucun fichier de logique n'existe pour cette
    étape. Après la gate, WRITE_TESTS écrit ces tests (la logique reste des
@@ -98,16 +99,27 @@ Reprise d'un `status.yaml` encore sur l'ancien vocabulaire :
 2. Si l'utilisateur nomme une feature, ouvre son `status.yaml`.
 3. Reprends **exactement** à `phase` / `current_step`.
 4. Si une gate est en attente, **ne continue pas** : réaffiche ce qui doit
-   être validé.
+   être validé et rappelle `AskQuestion`.
+
+## Validations (boutons)
+
+Toujours l'outil natif `AskQuestion` (`questions[]` : `id`, `prompt`,
+`options[{id,label}]`, `allowMultiple`). Jamais de validation en texte
+libre, ni « réponds valide ». Une question à la fois, `allowMultiple`
+à `false`, sauf choix multiples explicites.
+
+Si l'outil est absent : stop, mêmes choix en liste numérotée, attendre.
+Ne pas décider à la place de l'utilisateur.
 
 ## Phase INIT
 
-1. Si la demande est vague, pose 3 à 7 questions fonctionnelles max
-   (acteur, résultat visible, cas d'erreur, hors-scope). Utilise
-   `AskQuestion` quand c'est disponible.
+1. Si la demande est vague, pose 3 à 7 questions max (acteur, résultat
+   visible, cas d'erreur, hors-scope) via `AskQuestion` (options concrètes
+   + « Autre »).
 2. Inspecte le repo : README, arborescence, runner de tests, features
    déjà documentées dans `docs/features/`.
-3. Choisis `featureName` (slug). Confirme-le si le nom n'est pas évident.
+3. Choisis `featureName` (slug). Confirme-le via `AskQuestion` s'il n'est
+   pas évident (Valider ce slug / Proposer un autre).
 4. Lance `scripts/init-feature.sh` (crée le dossier, copie les templates).
    Si le script n'est pas utilisable, reproduis-le à la main.
 
@@ -136,11 +148,27 @@ Affiche :
 - le découpage numéroté
 - les features liées proposées
 
-Demande de valider **le découpage**. Propose des options (valider /
-modifier le découpage / fusionner des étapes / retirer une étape) via
-`AskQuestion` si disponible.
+Appelle `AskQuestion` (une question, `allowMultiple: false`) :
 
-**Interdit** : écrire des tests ou du code avant le « ok » utilisateur.
+```json
+{
+  "questions": [
+    {
+      "id": "gate-decoupage",
+      "prompt": "Valides-tu le découpage en étapes ?",
+      "options": [
+        { "id": "valider", "label": "Valider" },
+        { "id": "modifier", "label": "Modifier le découpage" },
+        { "id": "fusionner", "label": "Fusionner des étapes" },
+        { "id": "retirer", "label": "Retirer une étape" }
+      ],
+      "allowMultiple": false
+    }
+  ]
+}
+```
+
+**Interdit** : écrire des tests ou du code avant le bouton « Valider ».
 
 ## Boucle d'étape (répéter pour chaque étape)
 
@@ -181,12 +209,31 @@ Montre ensemble, pour **l'étape courante** seulement :
 - chaque TU (fichier prévu, titre, description, input, output attendu) ;
 - le lien TU ↔ TE2E quand il existe.
 
-Attends la validation des deux listes. Si l'utilisateur corrige, réécris
-puis re-gate. Aucun fichier de test, aucun stub, aucun build dans ce tour.
+Appelle `AskQuestion` :
+
+```json
+{
+  "questions": [
+    {
+      "id": "gate-tests",
+      "prompt": "Valides-tu les TU et les TE2E de cette étape ?",
+      "options": [
+        { "id": "valider", "label": "Valider TU et TE2E" },
+        { "id": "corriger", "label": "Corriger" },
+        { "id": "annuler", "label": "Annuler" }
+      ],
+      "allowMultiple": false
+    }
+  ]
+}
+```
+
+Si « Corriger », réécris puis re-gate. Aucun fichier de test, aucun stub,
+aucun build dans ce tour.
 
 ### WRITE_TESTS
 
-Uniquement après un « valide » sur GATE_TESTS. Charge
+Uniquement après le bouton « Valider TU et TE2E ». Charge
 [references/boucle-tdd.md](references/boucle-tdd.md).
 
 Écris les tests **de cette étape** :
@@ -222,13 +269,13 @@ Le build concerne **l'étape courante**. Il ne rejoue pas les étapes déjà
    - corrige **ou** pose une question si le besoin est ambigu
      (ne devine pas un métier non spécifié)
    - relance depuis le build de l'étape
-6. Plafond : 8 itérations. Au-delà, stop et demande à l'utilisateur
-   (erreurs, hypothèses, options).
+6. Plafond : 8 itérations. Au-delà, stop et `AskQuestion` (Continuer à
+   corriger / Changer d'hypothèse / Arrêter), avec erreurs et options.
 7. Vert : marque l'étape `done` dans `status.yaml`, complète le recap
    TU du document, passe à l'étape suivante (SPEC).
 
 Ne demande **pas** de validation humaine dans BUILD_STEP, sauf question
-bloquante ou plafond atteint.
+bloquante ou plafond atteint — alors `AskQuestion`, jamais le chat libre.
 
 ## Phase DONE
 
@@ -242,16 +289,9 @@ bloquante ou plafond atteint.
 
 ## Communication pendant les gates
 
-Chaque message de gate se termine par un bloc :
-
-```markdown
-**En attente de validation — {{nom de la gate}}**
-
-À valider :
-- …
-
-Réponds **valide** pour continuer, ou indique les corrections.
-```
+Dans le chat : le rapport à valider (listes, extraits). La décision passe
+uniquement par `AskQuestion` dans le même tour. Ne termine pas par
+« réponds valide ».
 
 Ne commence aucun travail de la phase suivante dans le même tour.
 

@@ -40,8 +40,8 @@ du cwd, jamais le dossier du skill).
 
 ## Inputs (à collecter dès INIT)
 
-Si un input manque, pose la question (AskQuestion si disponible). Max 7
-questions. N’invente pas le type ni les exemples.
+Si un input manque, pose la question via `AskQuestion` (boutons, jamais
+le chat libre). Max 7 questions. N’invente pas le type ni les exemples.
 
 - **Type de design à réaliser** :
 	- **Inspiration** : On s'inspire d'un design existant
@@ -87,39 +87,40 @@ Phases `status.yaml` : `init` | `doc` | `type` | `gate_brief` | `figma` |
 2. Si le nom est donné, ouvre son `status.yaml`.
 3. Reprends **exactement** à `phase`.
 4. Si une gate est en attente, **ne continue pas** : réaffiche ce qui
-   doit être validé.
+   doit être validé et rappelle `AskQuestion`.
 
 ## Règles dures
 
 1. **Un design = un dossier** `docs/designs/{{designName}}/`.
 2. **`{{designName}}`** : slug kebab-case ASCII.
 3. Document : `docs/designs/{{designName}}/{{designName}}.md`.
-4. Stop à chaque gate. Un « ok », « valide », « continue », « go »
-   explicite débloque.
+4. Stop à chaque gate. Seul un clic `AskQuestion` débloque (jamais
+   « ok » / « valide » en texte libre).
 5. Zéro implémentation UI avant GATE_FIGMA **et** GATE_PLAN.
-6. En cas de doute (direction, lib, couleur, animation) : **question
-   à l’utilisateur**. N’installe rien sans demander au préalable.
+6. En cas de doute (direction, lib, couleur, animation) : `AskQuestion`
+   avec options concrètes. N’installe rien sans le bouton d’accord.
 7. Mets à jour `status.yaml` à chaque changement de phase.
 
-## Communication pendant les gates
+## Validations (boutons)
 
-Chaque message de gate se termine par :
+Toujours `AskQuestion` (`questions[]` : `id`, `prompt`,
+`options[{id,label}]`, `allowMultiple`). Jamais de validation en texte
+libre. Une question à la fois, `allowMultiple` à `false`, sauf choix
+multiples explicites.
 
-```markdown
-**En attente de validation — {{nom de la gate}}**
+Si l'outil est absent : stop, mêmes choix en liste numérotée, attendre.
 
-À valider :
-- …
-
-Réponds **valide** pour continuer, ou indique les corrections.
-```
+Dans le chat : le rapport. La décision : uniquement les boutons, dans
+le même tour. Pas de « réponds valide ».
 
 Ne commence aucun travail de la phase suivante dans le même tour.
 
 ## Phase INIT
 
-1. Collecte type, exemples (URLs / repos / photos), contenu.
-2. Choisis `designName` (slug). Confirme-le s’il n’est pas évident.
+1. Collecte type, exemples (URLs / repos / photos), contenu. Le **type**
+   via `AskQuestion` : Inspiration / Creation.
+2. Choisis `designName` (slug). Confirme-le via `AskQuestion` s’il n’est
+   pas évident.
 3. Lance `scripts/init-design.sh`.
 
 ## Phase DOC
@@ -144,8 +145,25 @@ d’implémentation : questionne le choix du développeur.
 
 ## GATE_BRIEF ★
 
-Montre type, exemples, contenu, tableau ou particularités, questions
-ouvertes. Attends validation.
+Montre type, exemples, contenu, tableau ou particularités. Appelle
+`AskQuestion` :
+
+```json
+{
+  "questions": [
+    {
+      "id": "gate-brief",
+      "prompt": "Valides-tu le brief (type, exemples, contenu, particularités) ?",
+      "options": [
+        { "id": "valider", "label": "Valider le brief" },
+        { "id": "corriger", "label": "Corriger" },
+        { "id": "annuler", "label": "Annuler" }
+      ],
+      "allowMultiple": false
+    }
+  ]
+}
+```
 
 ## Phase FIGMA
 
@@ -153,8 +171,26 @@ Charge [references/figma.md](references/figma.md).
 
 ## GATE_FIGMA ★
 
-Propose le **lien Figma**. Attends validation / ajustements. Si
-correction : reboucle FIGMA puis re-gate.
+Propose le **lien Figma**. Appelle `AskQuestion` :
+
+```json
+{
+  "questions": [
+    {
+      "id": "gate-figma",
+      "prompt": "Valides-tu la maquette Figma ?",
+      "options": [
+        { "id": "valider", "label": "Valider Figma" },
+        { "id": "ajuster", "label": "Demander des ajustements" },
+        { "id": "annuler", "label": "Annuler" }
+      ],
+      "allowMultiple": false
+    }
+  ]
+}
+```
+
+Si « Demander des ajustements » : reboucle FIGMA puis re-gate.
 
 ## Phase PLAN
 
@@ -164,11 +200,28 @@ plan. Ajoute-le dans le document. `phase: gate_plan`.
 
 ## GATE_PLAN ★
 
-Montre le plan. Attends validation.
+Montre le plan. Appelle `AskQuestion` :
+
+```json
+{
+  "questions": [
+    {
+      "id": "gate-plan",
+      "prompt": "Valides-tu le plan de développement ?",
+      "options": [
+        { "id": "valider", "label": "Valider le plan" },
+        { "id": "corriger", "label": "Corriger le plan" },
+        { "id": "annuler", "label": "Annuler" }
+      ],
+      "allowMultiple": false
+    }
+  ]
+}
+```
 
 ## Phase BUILD
 
-Après validation seulement. Suis les règles de [references/developpement.md](references/developpement.md).
+Après le bouton « Valider le plan » seulement. Suis les règles de [references/developpement.md](references/developpement.md).
 
 ## Phase DONE
 

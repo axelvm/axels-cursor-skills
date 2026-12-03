@@ -4,3 +4,4 @@ Cartographie économe en tokens : graphe calculé sans IA (`scripts/carto.sh`, d
 
 - Skill : `skills/carto-projet/`
 - Commande : `/carto-projet`
+- Validation du découpage (skill seule) : boutons `AskQuestion`

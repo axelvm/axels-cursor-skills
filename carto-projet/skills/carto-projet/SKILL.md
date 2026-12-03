@@ -43,7 +43,7 @@ Le script écrit `carto/graph.json` et `carto/graph.mmd`. Il utilise, s'ils sont
 - `dependency-cruiser` ou `madge` pour les imports et les cycles ;
 - `ts-morph` pour les exports, les routes Next.js, les modèles Prisma et les appels API.
 
-S'ils sont absents, un moteur intégré (analyse statique en Node, sans installation) produit le même livrable. Ne pas installer de paquet pour « améliorer » la carto, sauf accord de Chef.
+S'ils sont absents, un moteur intégré (analyse statique en Node, sans installation) produit le même livrable. Ne pas installer de paquet pour « améliorer » la carto, sauf bouton `AskQuestion` d'accord de Chef.
 
 Ensuite, **lire le graphe et le schéma Mermaid**, pas les sources.
 
@@ -121,7 +121,26 @@ Versionner le dossier `carto/` avec le projet quand Chef l'accepte, pour que les
 
 - Lecture seule. Pas de modification du code applicatif, pas d'installation de dépendances, pas de merge, pas de force-push, pas de publication.
 - Brief court, périmètre = le dépôt demandé. Interdiction d'explorer large.
-- Le découpage proposé n'est pas exécutoire tant que Chef ne l'a pas validé via `AskQuestion`. Cette skill est lecture seule : le Cartographe (sous-agent) ne parle pas à Chef et ne demande aucune validation en texte libre. C'est l'orchestrateur de `refactor-feature-driven` qui pose la question (Valider / Modifier le découpage / Annuler). Si cette skill est utilisée seule, le même appel `AskQuestion` s'applique, avec le même repli : si l'outil est absent (cloud agent ou mode sans UI), s'arrêter, afficher les choix numérotés, et ne pas décider à la place de Chef.
+- Le découpage proposé n'est pas exécutoire tant que Chef ne l'a pas validé via `AskQuestion`. Cette skill est lecture seule : le Cartographe (sous-agent) ne parle pas à Chef et ne demande aucune validation en texte libre. C'est l'orchestrateur de `refactor-feature-driven` qui pose la question. Si cette skill est utilisée **seule**, l'agent appelle `AskQuestion` :
+
+```json
+{
+  "questions": [
+    {
+      "id": "valider-decoupage",
+      "prompt": "Valides-tu le découpage en features proposé dans carto/features.md ?",
+      "options": [
+        { "id": "valider", "label": "Valider" },
+        { "id": "modifier", "label": "Modifier le découpage" },
+        { "id": "annuler", "label": "Annuler" }
+      ],
+      "allowMultiple": false
+    }
+  ]
+}
+```
+
+  Repli si l'outil est absent : liste numérotée, ne pas décider à la place de Chef.
 - Ne pas connecter ni installer d'outil de graphe externe (Graphify ou autre) pour cette skill. Le script local suffit.
 
 ## Rapport

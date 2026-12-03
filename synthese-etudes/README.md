@@ -1,6 +1,6 @@
 # synthese-etudes
 
-Recherche d’études sur des **APIs et MCP officiels** (science, médecine, politique académique et institutionnelle), puis notes Obsidian dans **le projet courant** : `docs/etudes/<slug>/`.
+Recherche d’études sur des **APIs et MCP officiels** (science, médecine, politique académique et institutionnelle), puis notes Obsidian dans **le projet courant** : `docs/etudes/<slug>/`. Les choix (domaine, armer la veille) passent par `AskQuestion` (boutons).
 
 - Skill : `skills/synthese-etudes/`
 - Commande : `/synthese-etudes`

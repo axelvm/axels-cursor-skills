@@ -1,6 +1,6 @@
 # feature-par-ia
 
-Protocol TDD + documentation Obsidian. Chaque étape : valider TU et TE2E, les écrire, puis builder l'étape. Pas de build complet en fin de feature.
+Protocol TDD + documentation Obsidian. Chaque étape : valider TU et TE2E via `AskQuestion` (boutons), les écrire, puis builder l'étape. Pas de build complet en fin de feature.
 
 - Skill : `skills/feature-par-ia/`
 - Commande : `/feature-par-ia`

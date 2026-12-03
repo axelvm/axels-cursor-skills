@@ -52,7 +52,8 @@ de cette skill (cible : `git rev-parse --show-toplevel` du cwd).
 - **Synthèse** (défaut) : revue ponctuelle d’une thématique.
 - **Veille** : `/synthese-etudes veille` ou « alerte » / « nouveaux papiers ».
   Relire `from_date` dans `status.yaml`, ne retenir que le **nouveau**.
-  Proposer `/loop 1d` (ou l’intervalle demandé) **sans l’armer tout seul**.
+  Proposer `/loop 1d` (ou l’intervalle demandé) via `AskQuestion`
+  (Armer la veille / Ne pas armer) — **sans l’armer tout seul**.
 
 ## Workflow
 
@@ -67,8 +68,11 @@ PARSE
 
 **PARSE** — extraire : question, domaines (`science` / `medecine` / `politique`),
 période, langue des sources, N max d’études (défaut **10**, bornes 5–15).
-Si le domaine n’est pas clair : science + politique pour une question de
-politique publique ; médecine si essai, revue clinique, guideline.
+Si le domaine n’est pas clair, `AskQuestion` (`allowMultiple: true`) :
+
+science / médecine / politique — ne pas trancher en silence. Politique
+publique sans précision : proposer science + politique comme option
+pré-cochable, pas comme décision unilatérale.
 
 **INIT** — slug + `scripts/init-etude.sh <slug> "<titre>"`.
 
@@ -85,6 +89,12 @@ si doublon ; garder le preprint s’il n’y a pas de version publiée.
 
 **WRITE** — remplir les templates. Wikilinks `[[fiches/<fichier-sans-md>]]`.
 Mettre `phase: done` (synthèse) ou `phase: veille` (mode veille).
+
+## Validations (boutons)
+
+Toujours `AskQuestion` pour un choix à trancher (domaine, armer la
+veille, N d’études s’il est ambigu). Jamais de validation en texte
+libre. Si l’outil est absent : liste numérotée, attendre.
 
 ## Découverte MCP
 

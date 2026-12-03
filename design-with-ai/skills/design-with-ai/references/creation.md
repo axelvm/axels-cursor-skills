@@ -13,7 +13,7 @@ On questionne l'utilisateur sur ces choix et propose des précisions :
 
 1. Extraire du contenu les surfaces (pages, blocs, états).
 2. Lister les particularités (typo, densité, ton, contraintes).
-3. Poser les précisions manquantes (AskQuestion, options concrètes).
+3. Poser les précisions manquantes via `AskQuestion` (boutons, options concrètes).
 4. Ne pas figer une palette, une lib ou des animations sans réponse.
 
 ## Liste (obligatoire dans le .md)

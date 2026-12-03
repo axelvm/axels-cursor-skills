@@ -108,9 +108,9 @@ budget:
   variance_reason: null
 ```
 
-Demande confirmation avant de dépasser une limite chiffrée donnée par
-l'utilisateur. Sans limite, signale les écarts importants mais n'invente pas
-de plafond monétaire.
+Avant de dépasser une limite chiffrée donnée par l'utilisateur, appelle
+`AskQuestion` (Continuer malgré le dépassement / Arrêter). Sans limite,
+signale les écarts importants mais n'invente pas de plafond monétaire.
 
 ## Totaux
 

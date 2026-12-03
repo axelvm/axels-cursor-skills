@@ -8,13 +8,13 @@ Instancie un projet Next.js sur GitHub et Vercel, avec la même architecture que
 
 Après `./scripts/install.sh` à la racine du dépôt, la skill est aussi disponible via `~/.cursor/skills/instanciate-website`.
 
-La skill pose **une question à la fois**, en français, puis attend la réponse. Dès que le nom est connu, un sous-agent crée le squelette et le dépôt GitHub pendant les questions suivantes. Stripe, Better Auth (au-delà du bouton Google), le mailing et le SMS attendent la quatrième réponse, avant Vercel, Neon et Blob.
+La skill pose **une question à la fois** via `AskQuestion` (boutons), en français, puis attend le clic. Dès que le nom est connu, un sous-agent crée le squelette et le dépôt GitHub pendant les questions suivantes. Stripe, Better Auth (au-delà du bouton Google), le mailing et le SMS attendent la quatrième réponse, avant Vercel, Neon et Blob.
 
 Il reste ensuite au développeur à créer les variables d’environnement encore absentes (base de données, Google, et celles des outils choisis).
 
 ## Questions
 
-Réponses libres, sauf la quatrième (plusieurs choix). Ne pas inventer à la place du développeur. Dépôt **privé** et dossier `~/dev/<slug>` si rien d’autre n’est dit. Slug : minuscules, chiffres, tirets.
+Toutes les questions passent par des boutons `AskQuestion` (l’option « Autre » sert au texte libre). Ne pas inventer à la place du développeur. Dépôt **privé** et dossier `~/dev/<slug>` si rien d’autre n’est dit. Slug : minuscules, chiffres, tirets.
 
 ### 1. Nom
 

@@ -1,6 +1,6 @@
 # design-with-ai
 
-Protocol design (inspiration ou création) : brief, maquette Figma, plan, puis code.
+Protocol design (inspiration ou création) : brief, maquette Figma, plan, puis code. Chaque gate passe par `AskQuestion` (boutons).
 
 - Skill : `skills/design-with-ai/`
 - Commande : `/design-with-ai`

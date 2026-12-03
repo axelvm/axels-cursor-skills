@@ -12,4 +12,4 @@ Lis et suis **immédiatement** la skill `feature-par-ia` :
 1. le `SKILL.md` de cette skill (plugin, ou `~/.cursor/skills/feature-par-ia/SKILL.md`)
 2. sinon `.cursor/skills/feature-par-ia/SKILL.md` si présent dans le projet
 
-Ne saute aucune gate. Si `docs/features/*/status.yaml` existe, reprends à `phase` / `current_step`.
+Ne saute aucune gate. Chaque validation passe par `AskQuestion` (boutons), jamais en texte libre. Si `docs/features/*/status.yaml` existe, reprends à `phase` / `current_step`.

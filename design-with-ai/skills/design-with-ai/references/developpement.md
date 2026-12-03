@@ -2,7 +2,7 @@
 
 - On créé un plan du développement (mode plan de cursor)
 - On Ajoute ce plan dans le doc
-- On fait valider le plan à l'utilisateur
+- On fait valider le plan à l'utilisateur via `AskQuestion` (boutons)
 - On Lance le développement une fois le plan validé
 
 ## Plan (avant code)
@@ -20,7 +20,7 @@
 	- ex : la class .report ne concerne que le style de la partie admin on la met dans un sous dossier admin/admin.css(scss)
 - On fait en sorte pour le placement et autre d'utiliser les classes tailwindcss à disposition, sans trop forcer sur la taille des classes.
 - On utilise si on peut les composants de librairies UX UI reconnus. Et on n'installe pas trop de librairies différentes.
-- En cas de doute on pose la question en expliquant les doutes à l'utilisateur pour qu'il choisisse, on n'installe rien sans demander au préalable.
+- En cas de doute : `AskQuestion` avec options concrètes. On n'installe rien sans le bouton d'accord.
 
 ## Mapping repo
 
@@ -33,7 +33,7 @@ Suis d’abord l’organisation déjà en place. Sinon, convention par défaut :
 | Style d’un composant | le fichier du composant / de la vue |
 | Layout, spacing, flex/grid | classes Tailwind, utilitaires courts |
 
-Pas de nouvelle lib UI (shadcn, Framer, GSAP, etc.) sans accord.
+Pas de nouvelle lib UI (shadcn, Framer, GSAP, etc.) sans bouton `AskQuestion` d'accord.
 Préférer ce qui est déjà dans le projet.
 
 Après BUILD : vérifier le flux dans le navigateur (règle du repo).

@@ -5,7 +5,7 @@ Créer un design Figma à proposer à l'utilisateur en utilisant le MCP Figma :
 - Vérifier la présence du MCP Figma dans l'environnement
 - Utilise la skill figma-generate-design pour créer le design en question
 
-Un lien vers le figma sera proposé à l'utilisateur pour validation du design.
+Un lien vers le Figma est proposé, puis GATE_FIGMA via `AskQuestion` (boutons). Jamais « réponds valide » en chat.
 
 ## Vérifier le MCP
 

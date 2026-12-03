@@ -49,8 +49,9 @@ un dossier nommé exactement `Modélisation fait par moi`.
 3. Vérifie que le `SKILL.md`, les références, assets et scripts sont présents.
 4. Enregistre le chemin absolu et l'empreinte du `SKILL.md` copié dans le
    manifeste d'installation.
-5. Si le dossier est absent, n'invente pas son emplacement : demande où le
-   créer et bloque la copie avec `E_INSTALL_TARGET_MISSING`.
+5. Si le dossier est absent, n'invente pas son emplacement : `AskQuestion`
+   pour choisir un emplacement proposé ou « Autre », puis bloque la copie
+   avec `E_INSTALL_TARGET_MISSING` tant qu'il n'est pas validé.
 
 Après choix explicite de l'emplacement, exécute
 `scripts/install-personal-copy.sh "<dossier>"`.
@@ -86,7 +87,8 @@ Phases `status.yaml` : `init` | `spec_agent` | `gate_spec` | `plan_model` |
 1. Liste `docs/modeles-3d/*/status.yaml`.
 2. Ouvre le projet demandé et reprends exactement à `phase`.
 3. Vérifie les empreintes des entrées avant de réutiliser un artefact.
-4. Si une gate attend, réaffiche son objet et arrête le tour.
+4. Si une gate attend, réaffiche son objet, rappelle `AskQuestion`, et
+   arrête le tour.
 5. Une modification de la spécification invalide le modèle et les exports.
 6. Une modification géométrique invalide `GATE_MODEL` et tous les exports.
 
@@ -100,8 +102,10 @@ Phases `status.yaml` : `init` | `spec_agent` | `gate_spec` | `plan_model` |
 5. Les valeurs de fabrication citent leur source : utilisateur, profil,
    fiche fabricant, coupon mesuré ou hypothèse provisoire.
 6. Une hypothèse provisoire interdit le verdict `production_ready`.
-7. Ne jamais modéliser avant validation explicite de `GATE_SPEC`.
-8. Ne jamais exporter ni produire le PDF avant validation de `GATE_MODEL`.
+7. Ne jamais modéliser avant le bouton `AskQuestion` « Valider » de
+   `GATE_SPEC`.
+8. Ne jamais exporter ni produire le PDF avant le bouton « Valider » de
+   `GATE_MODEL`.
 9. Un contrôle sans preuve ne peut pas être `PASS`.
 10. Un échec bloquant interdit « prêt à imprimer ».
 11. Mets à jour `status.yaml` et `manifest.json` à chaque phase.
@@ -110,7 +114,8 @@ Phases `status.yaml` : `init` | `spec_agent` | `gate_spec` | `plan_model` |
 
 ## Inputs à collecter
 
-Pose au maximum sept questions groupées. Charge
+Pose au maximum sept questions groupées via `AskQuestion` (options
+concrètes, `allowMultiple` si plusieurs réponses). Charge
 [references/cadrage.md](references/cadrage.md) pour distinguer données
 bloquantes et reportables.
 
@@ -179,12 +184,41 @@ interfaces, contexte FDM, acceptation, inconnues, risques et moteur proposé
 avec justification. Estime les appels LLM/MCP par phase, sans inventer leur
 prix. Passe à `gate_spec`.
 
+## Validations (boutons)
+
+Toujours `AskQuestion` (`questions[]` : `id`, `prompt`,
+`options[{id,label}]`, `allowMultiple`). Jamais de validation en texte
+libre (« valide », « ok »). Une question à la fois, `allowMultiple` à
+`false`, sauf cadrage multi-choix.
+
+Si l'outil est absent : stop, mêmes choix en liste numérotée, attendre.
+Les sous-agents ne parlent pas à l'utilisateur : l'orchestrateur pose
+les boutons.
+
 ## GATE_SPEC ★
 
 Présente le cahier des charges, les hypothèses, le moteur et le plan de
-preuves. Demande **valide**, **corrige** ou **abandonne**. Arrête le tour.
+preuves. Appelle `AskQuestion` :
 
-Après validation, fige `spec_hash`. Toute autre réponse garde la gate bloquée.
+```json
+{
+  "questions": [
+    {
+      "id": "gate-spec",
+      "prompt": "Valides-tu le cahier des charges, le moteur et le plan de preuves ?",
+      "options": [
+        { "id": "valider", "label": "Valider" },
+        { "id": "corriger", "label": "Corriger" },
+        { "id": "abandonner", "label": "Abandonner" }
+      ],
+      "allowMultiple": false
+    }
+  ]
+}
+```
+
+Arrête le tour. Après « Valider », fige `spec_hash`. Toute autre réponse
+garde la gate bloquée.
 
 ## Phase PLAN_MODEL
 
@@ -220,8 +254,26 @@ Un `FAIL` bloquant renvoie à `model`; sinon passe à `gate_model`.
 ## GATE_MODEL ★
 
 Présente vues, dimensions, assemblage, orientation, contrôles, hypothèses,
-checks non exécutés et risques résiduels. Demande **valide**, **corrige** ou
-**abandonne**. Arrête le tour.
+checks non exécutés et risques résiduels. Appelle `AskQuestion` :
+
+```json
+{
+  "questions": [
+    {
+      "id": "gate-model",
+      "prompt": "Valides-tu la géométrie, les vues et les avertissements avant export ?",
+      "options": [
+        { "id": "valider", "label": "Valider" },
+        { "id": "corriger", "label": "Corriger" },
+        { "id": "abandonner", "label": "Abandonner" }
+      ],
+      "allowMultiple": false
+    }
+  ]
+}
+```
+
+Arrête le tour.
 
 Après validation, fige `model_hash`. Toute modification géométrique invalide
 cette gate.
@@ -269,8 +321,8 @@ séparément :
 - le texte de fiche produit à partir de faits validés ;
 - l'assemblage du paquet marketplace, de préférence déterministe.
 
-Ne publie rien sans demande explicite. Prépare seulement le paquet et son
-rapport de conformité.
+Ne publie rien sans bouton `AskQuestion` explicite (Publier / Ne pas
+publier). Prépare seulement le paquet et son rapport de conformité.
 
 ## Phase VERIFY_PACKAGE
 

@@ -12,4 +12,4 @@ Lis et suis **immédiatement** la skill `design-with-ai` :
 1. le `SKILL.md` de cette skill (plugin, ou `~/.cursor/skills/design-with-ai/SKILL.md`)
 2. sinon `.cursor/skills/design-with-ai/SKILL.md` si présent dans le projet
 
-Ne saute aucune gate. Si `docs/designs/*/status.yaml` existe, reprends à `phase`.
+Ne saute aucune gate. Chaque validation passe par `AskQuestion` (boutons), jamais en texte libre. Si `docs/designs/*/status.yaml` existe, reprends à `phase`.
