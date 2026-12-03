@@ -10,6 +10,8 @@ Dépôt des skills et commandes Cursor personnelles. Un plugin par workflow, ins
 | [`design-with-ai`](design-with-ai/) | `/design-with-ai` | Design (inspiration / création) → Figma → plan → code |
 | [`synthese-etudes`](synthese-etudes/) | `/synthese-etudes` | Études officielles (science, médecine, politique) → notes Obsidian |
 | [`instanciate-website`](instanciate-website/) | `/instanciate-website` | Site Next.js sur GitHub et Vercel (architecture Labo-galerie, Neon, Blob) |
+| [`refactor-feature-driven`](refactor-feature-driven/) | `/refactor-feature-driven` | Refactoring feature-driven en sous-agents parallèles, une branche et un flag par feature |
+| [`carto-projet`](carto-projet/) | `/carto-projet` | Cartographie d'un projet en features (graphe sans IA, docs, E2E) |
 
 Les documents produits vont toujours dans **le projet courant** (`docs/features/…`, `docs/designs/…`, `docs/etudes/…`), jamais dans ce dépôt. `instanciate-website` crée le site dans `~/dev/<slug>`.
 
@@ -28,6 +30,8 @@ Le script crée des liens :
 ~/.cursor/skills/design-with-ai       → …/design-with-ai/skills/design-with-ai
 ~/.cursor/skills/synthese-etudes      → …/synthese-etudes/skills/synthese-etudes
 ~/.cursor/skills/instanciate-website  → …/instanciate-website/skills/instanciate-website
+~/.cursor/skills/refactor-feature-driven → …/refactor-feature-driven/skills/refactor-feature-driven
+~/.cursor/skills/carto-projet         → …/carto-projet/skills/carto-projet
 ~/.cursor/commands/feature-par-ia.md  → …/feature-par-ia/commands/feature-par-ia.md
 ~/.cursor/commands/design-with-ai.md  → …/design-with-ai/commands/design-with-ai.md
 ~/.cursor/commands/synthese-etudes.md → …/synthese-etudes/commands/synthese-etudes.md
