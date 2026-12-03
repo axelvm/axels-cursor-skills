@@ -1,0 +1,9 @@
+{
+  "name": "carto-projet",
+  "description": "Cartographie un projet en features à moindre coût : graphe calculé sans IA, puis /docs, puis tests E2E.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Axel Vanet-Mas"
+  },
+  "keywords": ["cartographie", "graphe", "dependency-cruiser", "features"]
+}

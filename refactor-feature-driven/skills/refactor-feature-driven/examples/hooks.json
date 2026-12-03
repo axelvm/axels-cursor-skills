@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "hooks": {
+    "afterFileEdit": [
+      {
+        "command": ".cursor/hooks/check-architecture.sh",
+        "timeout": 60
+      }
+    ],
+    "subagentStop": [
+      {
+        "command": ".cursor/hooks/check-architecture.sh",
+        "timeout": 120,
+        "loop_limit": 3
+      }
+    ],
+    "stop": [
+      {
+        "command": ".cursor/hooks/check-architecture.sh",
+        "timeout": 120,
+        "loop_limit": 3
+      }
+    ]
+  }
+}

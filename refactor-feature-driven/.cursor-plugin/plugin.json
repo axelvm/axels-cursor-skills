@@ -1,0 +1,9 @@
+{
+  "name": "refactor-feature-driven",
+  "description": "Refactore un projet vers une architecture feature-driven avec des sous-agents en parallèle, des validations par boutons et un déploiement strangler par feature.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Axel Vanet-Mas"
+  },
+  "keywords": ["refactoring", "architecture", "feature-driven", "sous-agents", "strangler"]
+}

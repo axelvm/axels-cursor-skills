@@ -26,6 +26,16 @@
       "name": "instanciate-website",
       "source": "instanciate-website",
       "description": "Instancie un site Next.js sur GitHub et Vercel (architecture Labo-galerie, Neon, Blob)."
+    },
+    {
+      "name": "refactor-feature-driven",
+      "source": "refactor-feature-driven",
+      "description": "Refactore un projet vers une architecture feature-driven avec sous-agents en parallèle et validations par boutons."
+    },
+    {
+      "name": "carto-projet",
+      "source": "carto-projet",
+      "description": "Cartographie un projet en features : graphe sans IA, puis /docs, puis E2E."
     }
   ]
 }
