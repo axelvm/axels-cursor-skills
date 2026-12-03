@@ -90,6 +90,16 @@ si doublon ; garder le preprint s’il n’y a pas de version publiée.
 **WRITE** — remplir les templates. Wikilinks `[[fiches/<fichier-sans-md>]]`.
 Mettre `phase: done` (synthèse) ou `phase: veille` (mode veille).
 
+## Tokens (caveman)
+
+1. L'orchestrateur ne cherche pas lui-même. `Task` par domaine, JSON
+   `items[]` seulement (voir agents.md) — même esprit que
+   `caveman-explore` (payload borné).
+2. Une référence à la fois (`sources`, `agents`, `obsidian`).
+3. MCP : lister les namespaces, n'appeler que openalex / pubmed / eutils
+   s'ils existent.
+4. Hors sujet : `caveman-setup`, `caveman-compress`.
+
 ## Validations (boutons)
 
 Toujours `AskQuestion` pour un choix à trancher (domaine, armer la

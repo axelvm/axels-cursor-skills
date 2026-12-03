@@ -31,6 +31,14 @@ Lis ce fichier, puis seulement la référence de l’étape en cours :
 Modèles : [assets/schema.prisma](assets/schema.prisma),
 [assets/env.example](assets/env.example).
 
+## Tokens (caveman)
+
+1. Une référence à la fois (`outils-externes`, `architecture`, `provisioning`).
+2. Le sous-agent ne ramène pas le log `create-next-app` : chemins créés +
+   remote GitHub, rien d'autre.
+3. MCP : inspecter le namespace, n'appeler que les outils de l'étape.
+4. Hors sujet : `caveman-setup`, `caveman-compress`.
+
 ## Brief — une question, puis stop
 
 Chaque question du brief passe par `AskQuestion` (boutons), jamais en

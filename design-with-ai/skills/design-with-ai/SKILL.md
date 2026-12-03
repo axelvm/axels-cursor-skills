@@ -38,6 +38,18 @@ Pour créer le dossier : lance `scripts/init-design.sh <design-name>` depuis
 le dossier de cette skill (le script cible le `git rev-parse --show-toplevel`
 du cwd, jamais le dossier du skill).
 
+## Tokens (caveman)
+
+Ne charge pas les skills caveman en entier. Pendant ce workflow :
+
+1. **Localiser** (tokens CSS, composants, Figma key) : `Task`
+   `explore`, contrat `caveman-explore` (`chemin:START-END  raison`).
+   Pas de dump du repo dans le fil.
+2. **Références** : uniquement inspiration, creation, figma ou
+   developpement selon la phase.
+3. **Chat** : une ligne entre les outils. Gates : phrases + `AskQuestion`.
+4. Hors sujet : `caveman-setup`, `caveman-discover`, `caveman-compress`.
+
 ## Inputs (à collecter dès INIT)
 
 Si un input manque, pose la question via `AskQuestion` (boutons, jamais

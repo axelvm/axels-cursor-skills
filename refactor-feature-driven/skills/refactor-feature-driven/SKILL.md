@@ -71,6 +71,16 @@ Chaque feature expose un `index.ts` (ou `index.tsx`) qui réexporte explicitemen
 
 Ces règles sont vérifiées automatiquement par `dependency-cruiser` (voir plus bas).
 
+## Tokens (caveman)
+
+Ne charge pas les skills caveman en entier.
+
+1. Cartographie = `carto-projet` (graphe script), pas un dump du dépôt dans le fil.
+2. Localiser un symbole hors liste : `Task` `explore`, contrat `caveman-explore` (`chemin:START-END  raison`). Si `cavecrew` est installé : investigator.
+3. Brief d'une page. Rapport compact (chemins, erreurs). Pas de prose de revue dans le fil.
+4. Chat : une ligne entre les outils. Décisions Chef : `AskQuestion` en phrases.
+5. Hors sujet : `caveman-setup`, `caveman-discover`, `caveman-compress`.
+
 ## Workflow multi-agents
 
 Tout brief de sous-agent tient sur une page. Il liste les fichiers exacts, interdits, tests à lancer, et critères d'arrêt. Interdiction d'explorer large : pas de recherche récursive sur tout le dépôt, pas d'ouverture de fichiers hors liste, sauf un voisin nommé si le compilateur l'exige, alors le signaler dans le rapport.

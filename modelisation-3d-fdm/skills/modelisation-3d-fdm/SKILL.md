@@ -37,6 +37,19 @@ sous `docs/modeles-3d/<slug>/`; jamais dans le dossier de la skill.
 
 Initialise le projet avec `scripts/init-modele-3d.sh <nom> [titre]`.
 
+## Tokens (caveman)
+
+Ne charge pas les skills caveman en entier. Pendant ce workflow :
+
+1. **Références** : uniquement le fichier de la phase (cadrage,
+   sous-agents, fabricabilite, livrables, marketplace, observabilite).
+2. **Sous-agents** : contexte minimal déjà prévu. Rapport = chemins +
+   empreintes + erreurs, pas de prose (même idée que `caveman-explore`).
+3. **MCP** : n'appelle que le moteur retenu. Pas de second moteur « pour
+   comparer ».
+4. **Chat** : une ligne entre les outils. Gates : phrases + `AskQuestion`.
+5. Hors sujet : `caveman-setup`, `caveman-discover`, `caveman-compress`.
+
 ## Installation sur le Mac
 
 La copie de référence destinée à l'utilisateur doit aussi être installée sous

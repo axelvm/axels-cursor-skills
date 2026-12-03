@@ -38,6 +38,23 @@ Pour créer le dossier : lance `scripts/init-feature.sh <feature-name>` depuis
 le dossier de cette skill (le script cible le `git rev-parse --show-toplevel`
 du cwd, jamais le dossier du skill).
 
+## Tokens (caveman)
+
+Ne charge pas les skills caveman en entier. Pendant ce workflow :
+
+1. **Localiser** (où est X, runner, feature existante) : `Task`
+   `subagent_type: explore`. Prompt = contrat `caveman-explore` : une
+   ligne `chemin:START-END  raison` par hit, rien d'autre. Si
+   `~/.agents/skills/cavecrew/SKILL.md` existe, même contrat
+   (investigator). Interdit : relire l'arbre dans le fil principal.
+2. **Carto** : si `carto/features.md` existe, le lire. Sinon, skill
+   `carto-projet` (graphe script) avant d'ouvrir des sources.
+3. **Références** : uniquement le fichier de la phase courante.
+4. **Chat** : une ligne de statut entre les outils. Gates : phrases
+   complètes + `AskQuestion` (exception caveman).
+5. Hors sujet ici : `caveman-setup`, `caveman-discover`,
+   `caveman-compress`.
+
 ## Règles dures
 
 1. **Une feature = un dossier** `docs/features/{{featureName}}/`. Jamais un
@@ -116,8 +133,8 @@ Ne pas décider à la place de l'utilisateur.
 1. Si la demande est vague, pose 3 à 7 questions max (acteur, résultat
    visible, cas d'erreur, hors-scope) via `AskQuestion` (options concrètes
    + « Autre »).
-2. Inspecte le repo : README, arborescence, runner de tests, features
-   déjà documentées dans `docs/features/`.
+2. Inspecte le repo via la section Tokens (caveman) : README,
+   `docs/features/`, runner (citations `path:line`), pas le dépôt entier.
 3. Choisis `featureName` (slug). Confirme-le via `AskQuestion` s'il n'est
    pas évident (Valider ce slug / Proposer un autre).
 4. Lance `scripts/init-feature.sh` (crée le dossier, copie les templates).

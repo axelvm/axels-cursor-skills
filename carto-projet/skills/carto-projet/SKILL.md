@@ -22,6 +22,17 @@ Obtenir, à moindre coût de tokens :
 - la détection du code partagé (fortement importé) et des cycles ;
 - un livrable `carto/features.md` prêt à être soumis à Chef par l'orchestrateur via `AskQuestion` (voir `refactor-feature-driven`, section Points de validation).
 
+## Tokens (caveman)
+
+Le graphe script est le premier levier. En plus :
+
+1. **Doute source** (étape d) : `Task` `explore`, contrat
+   `caveman-explore` (`chemin:START-END  raison`). Ouvrir ensuite
+   seulement ces plages. Si `cavecrew` est installé : investigator.
+2. Ne pas relire tout `features.md` en incrémental : seulement le diff.
+3. Rapport court (nombres + listes). Hors sujet : `caveman-setup`,
+   `caveman-compress`.
+
 ## Ordre de lecture (obligatoire)
 
 Travailler dans cet ordre. Ne pas le sauter.
@@ -57,7 +68,7 @@ Lire les tests E2E (Playwright, Cypress, dossiers `e2e/`, `tests/e2e/`, `*.spec.
 
 ### (d) Code source, seulement pour lever un doute
 
-N'ouvrir un fichier source que si le graphe, la doc ou les E2E ne permettent pas de conclure (appartenance d'un fichier, contrat d'une API, ambiguïté de cycle). Noter chaque fichier ouvert dans `carto/features.md` (section « Fichiers source ouverts ») et dans le rapport. Pas de recherche récursive sur tout le dépôt.
+N'ouvrir un fichier source que si le graphe, la doc ou les E2E ne permettent pas de conclure (appartenance d'un fichier, contrat d'une API, ambiguïté de cycle). D'abord `Task` `explore` (contrat `caveman-explore`), puis lire seulement les plages citées. Noter chaque fichier ouvert dans `carto/features.md` (section « Fichiers source ouverts ») et dans le rapport. Pas de recherche récursive sur tout le dépôt.
 
 ### Repli s'il n'y a ni `/docs` ni E2E
 
