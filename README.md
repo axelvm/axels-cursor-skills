@@ -16,7 +16,7 @@ Dépôt des skills et commandes Cursor personnelles. Un plugin par workflow, ins
 
 Les documents produits vont toujours dans **le projet courant** (`docs/features/…`, `docs/designs/…`, `docs/etudes/…`, `docs/modeles-3d/…`), jamais dans ce dépôt. `instanciate-website` crée le site dans `~/dev/<slug>`.
 
-Tokens : chaque skill localise le code via `Task` `explore` (contrat `caveman-explore` : `path:line` seulement) et ne charge que la référence de la phase. Pas de `caveman-compress` sur ces fichiers (JSON `AskQuestion` et gates doivent rester lisibles). Si `cavecrew` est installé (`~/.agents/skills/cavecrew`), l’investigator remplace un dump Explore.
+Tokens : à l’invocation, chaque skill active `/caveman` (lis `~/.agents/skills/caveman/SKILL.md`, chat terse jusqu’à « stop caveman »). Localiser le code via `Task` `explore` (contrat `caveman-explore` : `path:line` seulement) et ne charger que la référence de la phase. Docs/code/commits restent en prose normale. `AskQuestion` en phrases. Pas de `caveman-compress` sur ces fichiers. Si `cavecrew` est installé, l’investigator remplace un dump Explore.
 
 ## Install sur tes machines
 
