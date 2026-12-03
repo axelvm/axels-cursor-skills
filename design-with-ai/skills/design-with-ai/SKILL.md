@@ -40,15 +40,21 @@ du cwd, jamais le dossier du skill).
 
 ## Tokens (caveman)
 
-Ne charge pas les skills caveman en entier. Pendant ce workflow :
+**Mode chat = `/caveman`.** Dès l'invocation : lis
+`~/.agents/skills/caveman/SKILL.md` et reste en caveman jusqu'à
+« stop caveman » / « normal mode ». Ne pas dire « caveman on ».
+Langue du chat. Docs, code, commits : prose normale.
+`AskQuestion` : phrases complètes.
+
+Ne charge pas `caveman-setup`, `caveman-discover`, `caveman-compress`.
+Pendant ce workflow :
 
 1. **Localiser** (tokens CSS, composants, Figma key) : `Task`
    `explore`, contrat `caveman-explore` (`chemin:START-END  raison`).
    Pas de dump du repo dans le fil.
 2. **Références** : uniquement inspiration, creation, figma ou
    developpement selon la phase.
-3. **Chat** : une ligne entre les outils. Gates : phrases + `AskQuestion`.
-4. Hors sujet : `caveman-setup`, `caveman-discover`, `caveman-compress`.
+3. **Chat** : voix caveman, une ligne entre les outils.
 
 ## Inputs (à collecter dès INIT)
 

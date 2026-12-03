@@ -24,14 +24,19 @@ Obtenir, à moindre coût de tokens :
 
 ## Tokens (caveman)
 
+**Mode chat = `/caveman`.** Dès l'invocation : lis
+`~/.agents/skills/caveman/SKILL.md` et reste en caveman jusqu'à
+« stop caveman » / « normal mode ». Ne pas dire « caveman on ».
+Langue du chat. `AskQuestion` : phrases complètes.
+
 Le graphe script est le premier levier. En plus :
 
 1. **Doute source** (étape d) : `Task` `explore`, contrat
    `caveman-explore` (`chemin:START-END  raison`). Ouvrir ensuite
    seulement ces plages. Si `cavecrew` est installé : investigator.
 2. Ne pas relire tout `features.md` en incrémental : seulement le diff.
-3. Rapport court (nombres + listes). Hors sujet : `caveman-setup`,
-   `caveman-compress`.
+3. Rapport court (nombres + listes). Chat : voix caveman. Hors sujet :
+   `caveman-setup`, `caveman-compress`.
 
 ## Ordre de lecture (obligatoire)
 

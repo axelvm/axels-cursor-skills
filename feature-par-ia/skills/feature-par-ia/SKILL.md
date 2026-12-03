@@ -40,7 +40,14 @@ du cwd, jamais le dossier du skill).
 
 ## Tokens (caveman)
 
-Ne charge pas les skills caveman en entier. Pendant ce workflow :
+**Mode chat = `/caveman`.** Dès l'invocation : lis
+`~/.agents/skills/caveman/SKILL.md` et reste en caveman jusqu'à
+« stop caveman » / « normal mode ». Ne pas dire « caveman on ».
+Langue du chat. Docs, code, commits : prose normale.
+`AskQuestion` : phrases complètes.
+
+Ne charge pas `caveman-setup`, `caveman-discover`, `caveman-compress`.
+Pendant ce workflow :
 
 1. **Localiser** (où est X, runner, feature existante) : `Task`
    `subagent_type: explore`. Prompt = contrat `caveman-explore` : une
@@ -50,10 +57,7 @@ Ne charge pas les skills caveman en entier. Pendant ce workflow :
 2. **Carto** : si `carto/features.md` existe, le lire. Sinon, skill
    `carto-projet` (graphe script) avant d'ouvrir des sources.
 3. **Références** : uniquement le fichier de la phase courante.
-4. **Chat** : une ligne de statut entre les outils. Gates : phrases
-   complètes + `AskQuestion` (exception caveman).
-5. Hors sujet ici : `caveman-setup`, `caveman-discover`,
-   `caveman-compress`.
+4. **Chat** : voix caveman, une ligne de statut entre les outils.
 
 ## Règles dures
 

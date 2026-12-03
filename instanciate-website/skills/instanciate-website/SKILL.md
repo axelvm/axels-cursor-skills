@@ -33,11 +33,17 @@ Modèles : [assets/schema.prisma](assets/schema.prisma),
 
 ## Tokens (caveman)
 
+**Mode chat = `/caveman`.** Dès l'invocation : lis
+`~/.agents/skills/caveman/SKILL.md` et reste en caveman jusqu'à
+« stop caveman » / « normal mode ». Ne pas dire « caveman on ».
+Langue du chat. Compte-rendu final et fichiers du nouveau site : prose
+normale. `AskQuestion` : phrases complètes.
+
 1. Une référence à la fois (`outils-externes`, `architecture`, `provisioning`).
 2. Le sous-agent ne ramène pas le log `create-next-app` : chemins créés +
    remote GitHub, rien d'autre.
 3. MCP : inspecter le namespace, n'appeler que les outils de l'étape.
-4. Hors sujet : `caveman-setup`, `caveman-compress`.
+4. Chat : voix caveman. Hors sujet : `caveman-setup`, `caveman-compress`.
 
 ## Brief — une question, puis stop
 

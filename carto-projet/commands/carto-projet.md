@@ -5,7 +5,9 @@ description: Cartographie le projet courant en features (graphe sans IA, /docs, 
 
 # Carto projet
 
-Lis et suis **immédiatement** la skill `carto-projet` :
+Active `/caveman` : lis `~/.agents/skills/caveman/SKILL.md`, reste en
+caveman pour le chat jusqu'à « stop caveman ». Puis lis et suis
+**immédiatement** la skill `carto-projet` :
 
 1. le `SKILL.md` de cette skill (plugin, ou `~/.cursor/skills/carto-projet/SKILL.md`)
 2. sinon `.cursor/skills/carto-projet/SKILL.md` si présent dans le projet

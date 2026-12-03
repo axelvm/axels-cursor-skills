@@ -73,13 +73,18 @@ Ces règles sont vérifiées automatiquement par `dependency-cruiser` (voir plus
 
 ## Tokens (caveman)
 
-Ne charge pas les skills caveman en entier.
+**Mode chat = `/caveman`.** Dès l'invocation : lis
+`~/.agents/skills/caveman/SKILL.md` et reste en caveman jusqu'à
+« stop caveman » / « normal mode ». Ne pas dire « caveman on ».
+Langue du chat. Docs, code, commits, PR : prose normale.
+`AskQuestion` : phrases complètes.
+
+Ne charge pas `caveman-setup`, `caveman-discover`, `caveman-compress`.
 
 1. Cartographie = `carto-projet` (graphe script), pas un dump du dépôt dans le fil.
 2. Localiser un symbole hors liste : `Task` `explore`, contrat `caveman-explore` (`chemin:START-END  raison`). Si `cavecrew` est installé : investigator.
 3. Brief d'une page. Rapport compact (chemins, erreurs). Pas de prose de revue dans le fil.
-4. Chat : une ligne entre les outils. Décisions Chef : `AskQuestion` en phrases.
-5. Hors sujet : `caveman-setup`, `caveman-discover`, `caveman-compress`.
+4. Chat : voix caveman, une ligne entre les outils.
 
 ## Workflow multi-agents
 

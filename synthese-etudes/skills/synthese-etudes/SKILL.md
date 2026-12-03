@@ -92,13 +92,19 @@ Mettre `phase: done` (synthèse) ou `phase: veille` (mode veille).
 
 ## Tokens (caveman)
 
+**Mode chat = `/caveman`.** Dès l'invocation : lis
+`~/.agents/skills/caveman/SKILL.md` et reste en caveman jusqu'à
+« stop caveman » / « normal mode ». Ne pas dire « caveman on ».
+Langue du chat. Notes Obsidian : français normal, pas caveman.
+`AskQuestion` : phrases complètes.
+
 1. L'orchestrateur ne cherche pas lui-même. `Task` par domaine, JSON
    `items[]` seulement (voir agents.md) — même esprit que
    `caveman-explore` (payload borné).
 2. Une référence à la fois (`sources`, `agents`, `obsidian`).
 3. MCP : lister les namespaces, n'appeler que openalex / pubmed / eutils
    s'ils existent.
-4. Hors sujet : `caveman-setup`, `caveman-compress`.
+4. Chat : voix caveman. Hors sujet : `caveman-setup`, `caveman-compress`.
 
 ## Validations (boutons)
 

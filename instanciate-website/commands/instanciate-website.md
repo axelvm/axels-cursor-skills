@@ -7,7 +7,9 @@ description: Instancie un site Next.js sur GitHub et Vercel (architecture Labo-g
 
 Instancie un site Next.js sur GitHub et Vercel (architecture Labo-galerie, Neon Postgres, Blob).
 
-Lis et suis **immédiatement** la skill `instanciate-website` :
+Active `/caveman` : lis `~/.agents/skills/caveman/SKILL.md`, reste en
+caveman pour le chat jusqu'à « stop caveman ». Puis lis et suis
+**immédiatement** la skill `instanciate-website` :
 
 1. le `SKILL.md` de cette skill (plugin, ou `~/.cursor/skills/instanciate-website/SKILL.md`)
 2. sinon `.cursor/skills/instanciate-website/SKILL.md` si présent dans le projet

@@ -7,7 +7,9 @@ description: Recherche des études officielles (science, médecine, politique) e
 
 Recherche des études sur des sources officielles et rédige une synthèse Obsidian dans `docs/etudes/`.
 
-Lis et suis **immédiatement** la skill `synthese-etudes` :
+Active `/caveman` : lis `~/.agents/skills/caveman/SKILL.md`, reste en
+caveman pour le chat jusqu'à « stop caveman ». Puis lis et suis
+**immédiatement** la skill `synthese-etudes` :
 
 1. le `SKILL.md` de cette skill (plugin, ou `~/.cursor/skills/synthese-etudes/SKILL.md`)
 2. sinon `.cursor/skills/synthese-etudes/SKILL.md` si présent dans le projet
