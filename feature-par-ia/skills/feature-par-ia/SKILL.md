@@ -49,15 +49,46 @@ Langue du chat. Docs, code, commits : prose normale.
 Ne charge pas `caveman-setup`, `caveman-discover`, `caveman-compress`.
 Pendant ce workflow :
 
-1. **Localiser** (où est X, runner, feature existante) : `Task`
-   `subagent_type: explore`. Prompt = contrat `caveman-explore` : une
-   ligne `chemin:START-END  raison` par hit, rien d'autre. Si
-   `~/.agents/skills/cavecrew/SKILL.md` existe, même contrat
+1. **Localiser** (où est X, runner, feature existante) : sous-agent
+   `explorateur-lecture-seule` (section Sous-agents). Contrat
+   `caveman-explore` : une ligne `chemin:START-END  raison` par hit.
+   Si `~/.agents/skills/cavecrew/SKILL.md` existe, même contrat
    (investigator). Interdit : relire l'arbre dans le fil principal.
 2. **Carto** : si `carto/features.md` existe, le lire. Sinon, skill
    `carto-projet` (graphe script) avant d'ouvrir des sources.
 3. **Références** : uniquement le fichier de la phase courante.
 4. **Chat** : voix caveman, une ligne de statut entre les outils.
+
+## Sous-agents (coût)
+
+Les gates, le découpage et l'arrêt au plafond de 8 tours restent dans
+ce fil. Le modèle du fil (Opus s'il est là) sert à décider, arbitrer
+et relire. L'exploration, l'écriture mécanique et les tests partent
+sur Composer.
+
+Fichiers : `.cursor/agents/` de ce dépôt, liés dans `~/.cursor/agents/`
+par `scripts/install.sh`. Invoque le sous-agent par son nom (« Utilise
+le sous-agent `explorateur-lecture-seule` »). Ne nomme pas de modèle
+dans l'appel : le frontmatter `model: composer-2.5[fast=false]` épingle
+Composer standard. C'est le mécanisme documenté. N'ajoute pas de champ
+`model` sur Task. Un modèle nommé à l'appel peut écraser le fichier.
+
+| Moment | Sous-agent |
+| --- | --- |
+| Localiser | `explorateur-lecture-seule` |
+| WRITE_TESTS, delta de BUILD_STEP | `implementeur-cible`, un seul |
+| Test ciblé, typecheck, lint de l'étape | `verificateur-tests`, après |
+
+Brief fermé : objectif en une phrase, fichiers autorisés, fichiers
+interdits (tout le reste), commande autorisée s'il y en a une.
+Interdit d'explorer hors liste. Compte rendu : 10 lignes maximum,
+avec la liste des fichiers.
+
+Pas deux sous-agents en même temps sur l'étape. Deux en parallèle
+seulement si leurs fichiers sont disjoints, et jamais plus de deux.
+
+Sous-agent nommé absent : même brief dans le prompt, et une ligne
+« modèle non épinglé (fichier absent) ». Ne pas inventer de champ.
 
 ## Règles dures
 
@@ -257,6 +288,11 @@ aucun build dans ce tour.
 Uniquement après le bouton « Valider TU et TE2E ». Charge
 [references/boucle-tdd.md](references/boucle-tdd.md).
 
+Délègue l'écriture à `implementeur-cible` (section Sous-agents). Le
+brief reprend les règles ci-dessous, fichiers de l'étape seulement,
+et dit que les tests doivent échouer (stubs) : pas de métier. Tu mets
+à jour `status.yaml` toi-même.
+
 Écris les tests **de cette étape** :
 
 1. Les TE2E automatisés (Playwright, Cypress, tests d'intégration API,
@@ -276,6 +312,11 @@ n'est pas une gate.
 
 Le build concerne **l'étape courante**. Il ne rejoue pas les étapes déjà
 `done` et il n'attend pas la fin de la feature.
+
+Délègue une passe du delta à `implementeur-cible`, puis les commandes
+de l'étape à `verificateur-tests`. Pas les deux en même temps. Tu lis
+le compte rendu de 10 lignes et tu tranches (corriger, question, vert).
+Le plafond de 8 itérations est le tien : le sous-agent ne boucle pas.
 
 1. Implémente le minimum pour faire passer les TU et les TE2E de l'étape.
 2. Lance le **build de l'étape** : la commande la plus étroite qui

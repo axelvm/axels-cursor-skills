@@ -31,12 +31,35 @@ Langue du chat. `AskQuestion` : phrases complètes.
 
 Le graphe script est le premier levier. En plus :
 
-1. **Doute source** (étape d) : `Task` `explore`, contrat
-   `caveman-explore` (`chemin:START-END  raison`). Ouvrir ensuite
-   seulement ces plages. Si `cavecrew` est installé : investigator.
+1. **Doute source** (étape d) : sous-agent `explorateur-lecture-seule`
+   (section Sous-agents), contrat `caveman-explore`
+   (`chemin:START-END  raison`). Ouvrir ensuite seulement ces plages.
+   Si `cavecrew` est installé : investigator.
 2. Ne pas relire tout `features.md` en incrémental : seulement le diff.
 3. Rapport court (nombres + listes). Chat : voix caveman. Hors sujet :
    `caveman-setup`, `caveman-compress`.
+
+## Sous-agents (coût)
+
+Le graphe, la rédaction de `carto/features.md` et la validation restent
+dans ce fil (modèle du fil). Seul un doute de code source part en
+sous-agent, sur Composer.
+
+Fichier : `.cursor/agents/explorateur-lecture-seule.md`, ou
+`~/.cursor/agents/` après `scripts/install.sh`. Invoque-le par le nom.
+Ne nomme pas de modèle dans l'appel. Son frontmatter
+`model: composer-2.5[fast=false]` est le mécanisme documenté. Pas de
+champ `model` sur Task. Un modèle nommé à l'appel peut écraser le
+fichier.
+
+Brief fermé : symbole ou question, dossiers autorisés, fichiers
+interdits (le reste du dépôt). Compte rendu : 10 lignes maximum,
+`chemin:START-END  raison`, plus la liste des fichiers. Un seul
+explorateur à la fois. Pas d'`implementeur-cible` : cette skill est
+lecture seule sur le code applicatif.
+
+Sous-agent nommé absent : même brief, ligne « modèle non épinglé
+(fichier absent) ». Ne pas inventer de champ.
 
 ## Ordre de lecture (obligatoire)
 
@@ -73,7 +96,7 @@ Lire les tests E2E (Playwright, Cypress, dossiers `e2e/`, `tests/e2e/`, `*.spec.
 
 ### (d) Code source, seulement pour lever un doute
 
-N'ouvrir un fichier source que si le graphe, la doc ou les E2E ne permettent pas de conclure (appartenance d'un fichier, contrat d'une API, ambiguïté de cycle). D'abord `Task` `explore` (contrat `caveman-explore`), puis lire seulement les plages citées. Noter chaque fichier ouvert dans `carto/features.md` (section « Fichiers source ouverts ») et dans le rapport. Pas de recherche récursive sur tout le dépôt.
+N'ouvrir un fichier source que si le graphe, la doc ou les E2E ne permettent pas de conclure (appartenance d'un fichier, contrat d'une API, ambiguïté de cycle). D'abord `explorateur-lecture-seule` (contrat `caveman-explore`), puis lire seulement les plages citées. Noter chaque fichier ouvert dans `carto/features.md` (section « Fichiers source ouverts ») et dans le rapport. Pas de recherche récursive sur tout le dépôt.
 
 ### Repli s'il n'y a ni `/docs` ni E2E
 

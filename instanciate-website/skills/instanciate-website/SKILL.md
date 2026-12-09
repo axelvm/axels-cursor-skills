@@ -40,8 +40,8 @@ Langue du chat. Compte-rendu final et fichiers du nouveau site : prose
 normale. `AskQuestion` : phrases complètes.
 
 1. Une référence à la fois (`outils-externes`, `architecture`, `provisioning`).
-2. Le sous-agent ne ramène pas le log `create-next-app` : chemins créés +
-   remote GitHub, rien d'autre.
+2. Le sous-agent `implementeur-cible` ne ramène pas le log
+   `create-next-app` : 10 lignes, chemins créés + remote GitHub.
 3. MCP : inspecter le namespace, n'appeler que les outils de l'étape.
 4. Chat : voix caveman. Hors sujet : `caveman-setup`, `caveman-compress`.
 
@@ -93,12 +93,21 @@ Dépôt **privé** par défaut. `<slug>` : minuscules, chiffres, tirets.
 
 ## Sous-agent, en parallèle des questions
 
-Dès que tu poses la question 2, 3 ou 4, **un** sous-agent avance avec les
-réponses déjà là. Tu ne l’attends pas pour poser la question. Tu ne lances
-pas un second sous-agent sur le même dossier.
+Dès que tu poses la question 2, 3 ou 4, **un** sous-agent
+`implementeur-cible` avance avec les réponses déjà là. Tu ne l’attends
+pas pour poser la question (`run_in_background` true). Tu ne lances pas
+un second sous-agent sur le même dossier.
 
-`Task`, `subagent_type` `generalPurpose`, `run_in_background` true.
+Invoque-le par son nom. Ne nomme pas de modèle dans l'appel : son
+fichier `.cursor/agents/implementeur-cible.md` (ou `~/.cursor/agents/`
+après `scripts/install.sh`) fixe `model: composer-2.5[fast=false]`.
+Pas de champ `model` sur l'appel. Un modèle nommé à l'appel peut
+écraser le fichier. Le fil principal garde les questions, les MCP et
+Vercel.
+
 S’il a fini, `resume` avec la suite. S’il tourne encore, laisse-le.
+S’il n’est pas disponible : même brief, sans champ `model`, et une
+ligne « modèle non épinglé (fichier absent) ».
 
 | Déjà connu | Il fait |
 | --- | --- |
@@ -107,9 +116,16 @@ S’il a fini, `resume` avec la suite. S’il tourne encore, laisse-le.
 | Style | `styles/globals.css` et l’import dans `app/layout.tsx`. |
 | Outils | Rien. Ce n’est pas lui. |
 
-Prompt : chemin absolu, slug, privé ou public, organisation, réponses déjà
-reçues, fichiers de skill à lire (`architecture.md`, `assets/`). Interdit
-dans ce prompt : MCP Stripe ou mail, `vercel`, Neon, Blob, secrets.
+Brief fermé : chemin absolu, slug, privé ou public, organisation,
+réponses déjà reçues, fichiers de skill à lire (`architecture.md`,
+`assets/`). Fichiers autorisés : ce dossier seulement. Fichiers
+interdits : ce dépôt de skills et tout autre projet. Pas d'exploration
+hors du dossier. Commandes git autorisées : le commit du squelette et
+la création du dépôt GitHub, rien d'autre. Interdit dans ce prompt :
+MCP Stripe ou mail, `vercel`, Neon, Blob, secrets.
+
+Compte rendu : 10 lignes maximum. Chemins créés, remote GitHub, ce qui
+reste. Pas le log `create-next-app`.
 
 Quand la réponse **outils** arrive : attends la fin de ce sous-agent, lis
 [references/outils-externes.md](references/outils-externes.md), appelle les

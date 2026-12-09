@@ -1,8 +1,15 @@
-# Sous-agents (Task `generalPurpose`)
+# Sous-agents (`chercheur-sources`)
 
-Lancer **en parallèle** les domaines retenus. Copier le prompt du domaine,
-remplir les champs `{{…}}`, et passer le chemin absolu de `sources.md`.
-Demander un **seul** objet JSON en fin de réponse (pas de markdown autour).
+Lancer les domaines retenus, **deux au plus en même temps**. Le
+troisième attend. Copier le prompt du domaine, remplir les champs
+`{{…}}`, et passer le chemin absolu de `sources.md`. Interdire le
+reste du dépôt. Demander un **seul** objet JSON en fin de réponse
+(pas de markdown autour).
+
+Invoquer le sous-agent nommé `chercheur-sources`. Ne pas nommer de
+modèle à l'appel : son fichier fixe `model: composer-2.5[fast=false]`.
+Pas de champ `model` sur l'appel. S'il est absent : même prompt, sans
+champ `model`, et le signaler à l'orchestrateur.
 
 ## Contrat de sortie (tous domaines)
 

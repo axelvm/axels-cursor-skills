@@ -36,6 +36,8 @@ Suis d’abord l’organisation déjà en place. Sinon, convention par défaut :
 Pas de nouvelle lib UI (shadcn, Framer, GSAP, etc.) sans bouton `AskQuestion` d'accord.
 Préférer ce qui est déjà dans le projet.
 
-Après BUILD : vérifier le flux dans le navigateur (règle du repo).
+BUILD : un sous-agent `implementeur-cible` sur la liste fermée du plan,
+puis un `verificateur-tests`. Le fil principal garde la relecture
+visuelle. Après BUILD : vérifier le flux dans le navigateur (règle du repo).
 Mettre `phase: done` quand le livrable visuel correspond au Figma validé
 (écarts documentés dans Décisions).

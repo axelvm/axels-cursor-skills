@@ -9,6 +9,7 @@ Usage: ./scripts/install.sh [--dry-run]
 Crée des liens symboliques :
   ~/.cursor/skills/<name>      → <repo>/<plugin>/skills/<name>
   ~/.cursor/commands/<name>.md → <repo>/<plugin>/commands/<name>.md
+  ~/.cursor/agents/<name>.md   → <repo>/.cursor/agents/<name>.md
 
 Un dossier ou fichier déjà présent (et qui n'est pas le bon lien) est
 déplacé vers ~/.cursor/skill-backups/ (hors des dossiers que Cursor scanne).
@@ -38,6 +39,7 @@ repo_root="$(cd "$script_dir/.." && pwd)"
 cursor_home="${CURSOR_HOME:-$HOME/.cursor}"
 skills_home="$cursor_home/skills"
 commands_home="$cursor_home/commands"
+agents_home="$cursor_home/agents"
 backups_home="$cursor_home/skill-backups"
 stamp="$(date +%Y%m%d%H%M%S)"
 
@@ -87,7 +89,13 @@ if [[ "$dry_run" -eq 1 ]]; then
   echo "Mode dry-run (aucun changement)."
 fi
 
-run mkdir -p "$skills_home" "$commands_home"
+run mkdir -p "$skills_home" "$commands_home" "$agents_home"
+
+shopt -s nullglob
+for agent_file in "$repo_root/.cursor/agents"/*.md; do
+  [[ -f "$agent_file" ]] || continue
+  link_path "$agent_file" "$agents_home/$(basename "$agent_file")"
+done
 
 shopt -s nullglob
 for plugin_dir in "$repo_root"/*/; do

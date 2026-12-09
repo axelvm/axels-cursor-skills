@@ -82,13 +82,32 @@ Langue du chat. Docs, code, commits, PR : prose normale.
 Ne charge pas `caveman-setup`, `caveman-discover`, `caveman-compress`.
 
 1. Cartographie = `carto-projet` (graphe script), pas un dump du dépôt dans le fil.
-2. Localiser un symbole hors liste : `Task` `explore`, contrat `caveman-explore` (`chemin:START-END  raison`). Si `cavecrew` est installé : investigator.
+2. Localiser un symbole hors liste : sous-agent `explorateur-lecture-seule`, contrat `caveman-explore` (`chemin:START-END  raison`). Si `cavecrew` est installé : investigator.
 3. Brief d'une page. Rapport compact (chemins, erreurs). Pas de prose de revue dans le fil.
 4. Chat : voix caveman, une ligne entre les outils.
 
 ## Workflow multi-agents
 
 Tout brief de sous-agent tient sur une page. Il liste les fichiers exacts, interdits, tests à lancer, et critères d'arrêt. Interdiction d'explorer large : pas de recherche récursive sur tout le dépôt, pas d'ouverture de fichiers hors liste, sauf un voisin nommé si le compilateur l'exige, alors le signaler dans le rapport.
+
+## Sous-agents (coût)
+
+Chef, les gates et la relecture des rapports restent dans ce fil (modèle du fil, Opus s'il est là). Le code mécanique et les tests partent sur Composer.
+
+Fichiers : `.cursor/agents/` de ce dépôt, ou `~/.cursor/agents/` après `scripts/install.sh`. Invoque par le nom (« Utilise le sous-agent `implementeur-cible` »). Ne nomme pas de modèle dans l'appel. Le frontmatter `model: composer-2.5[fast=false]` est le mécanisme documenté. Pas de champ `model` sur Task. Un modèle nommé à l'appel peut écraser le fichier.
+
+| Rôle | Qui |
+| --- | --- |
+| Doute de code hors liste | `explorateur-lecture-seule`, un seul |
+| Shared, Builder | `implementeur-cible` |
+| Tests listés (Fonctionnel) | `verificateur-tests`, après le Builder |
+| Hook d'architecture, découpage, blocage | ce fil, pas un sous-agent Composer |
+
+Brief fermé : fichiers autorisés, fichiers interdits, commande de test. Compte rendu : 10 lignes maximum, avec la liste des fichiers.
+
+Deux sous-agents en parallèle au plus. Sur une même feature, Builder puis vérificateur, jamais ensemble. Une autre feature en même temps seulement si sa liste de fichiers est disjointe (aucun fichier en commun, y compris `shared/` et les routes). Sinon elle attend.
+
+Sous-agent nommé absent : même brief, ligne « modèle non épinglé (fichier absent) ». Ne pas inventer de champ.
 
 ### Schéma du flux
 
@@ -110,7 +129,7 @@ flowchart TD
   askShared -->|Annuler| stopShared[Arret]
 
   dispatch -->|Oui, ces features| seq[Passage sequentiel]
-  dispatch -->|Non| para[Lancement en parallele]
+  dispatch -->|Non| para[Au plus 2 features, fichiers disjoints]
   seq --> featureLoop
   para --> featureLoop
 
@@ -295,31 +314,31 @@ Une feature déjà passée par la boucle peut être activée plus tard, seulemen
 
 - **Rôle.** Extraire le code vraiment commun vers `shared/` sur la branche d'intégration `refactor/feature-driven`, créée à partir de la branche de départ validée par Chef.
 - **Entrées.** Découpage validé, liste fermée des fichiers « shared » et des cycles à trancher, issue de la carto.
-- **Travail.** Déplacer uniquement ce code, lui donner une API publique claire, mettre à jour les imports, ne pas refactorer les features elles-mêmes. Un seul agent, pas de sous-agents parallèles à cette étape.
-- **Sorties.** Branche `refactor/feature-driven`, PR vers la branche de départ (sans merge), liste des symboles publics de `shared/`, tests ciblés verts sur les fichiers touchés.
+- **Travail.** Déplacer uniquement ce code, lui donner une API publique claire, mettre à jour les imports, ne pas refactorer les features elles-mêmes. Un seul `implementeur-cible`, pas de sous-agents parallèles à cette étape. L'orchestrateur ouvre la PR.
+- **Sorties.** Branche `refactor/feature-driven`, PR vers la branche de départ (sans merge), liste des symboles publics de `shared/`, tests ciblés verts sur les fichiers touchés. `implementeur-cible` ne commit pas : l'orchestrateur commit et ouvre la PR.
 - **Critères d'arrêt.** Plus de duplication métier entre features pour les symboles extraits, `shared/` n'importe aucune feature, PR ouverte. L'orchestrateur pose alors `AskQuestion` pour valider la base commune (voir Points de validation). Les branches de features ne partent qu'après le choix « Valider ». Valider ne merge pas.
 
 ### 3. Une boucle par feature, en parallèle
 
 Chaque feature a sa propre branche `refactor/feature-<nom>`, créée depuis la base commune (`refactor/feature-driven` après le passage Shared). Elle ne dépend d'aucune autre branche de feature. Elle reste branchée sur l'ancien fonctionnement via un feature flag, et elle est déployable seule (preview Vercel de la branche).
 
-Les features dont les fichiers se chevauchent encore après Shared passent **en séquentiel**, dans l'ordre indiqué par la carto ou par Chef. Les autres partent en parallèle.
+Les features dont les fichiers se chevauchent encore après Shared passent **en séquentiel**, dans l'ordre indiqué par la carto ou par Chef. Les autres partent **deux par deux**. Une troisième en même temps seulement si sa liste de fichiers est disjointe des deux (aucun fichier commun).
 
-Pour chaque feature, trois sous-agents se relaient. Un écart renvoie au Builder. Maximum **3 tours** (Builder → Architecte → Fonctionnel). Au-delà, les sous-agents s'arrêtent et remettent le diagnostic et les fichiers en cause à l'orchestrateur, qui pose `AskQuestion` (blocage après 3 tours, voir Points de validation). Pas d'improvisation, les sous-agents ne parlent pas à Chef.
+Pour chaque feature, trois temps se relaient, jamais en parallèle : Builder (`implementeur-cible`), puis l'Architecte dans ce fil (verdict du hook), puis le Fonctionnel (`verificateur-tests` pour les commandes, ce fil pour confronter aux parcours). Un écart renvoie au Builder. Maximum **3 tours**. Au-delà, arrêt et diagnostic à l'orchestrateur, qui pose `AskQuestion` (blocage après 3 tours, voir Points de validation). Pas d'improvisation, les sous-agents ne parlent pas à Chef.
 
 #### 3.a Builder
 
 - **Rôle.** Refactorer la feature vers la structure cible, derrière un flag, sans casser l'ancien chemin.
-- **Entrées.** Brief d'une page, liste fermée de fichiers tirée de `carto/features.md`, API publique de `shared/`, nom du flag, parcours E2E concernés.
+- **Entrées.** Brief d'une page, liste fermée de fichiers tirée de `carto/features.md`, API publique de `shared/`, nom du flag, parcours E2E concernés. Sous-agent : `implementeur-cible`.
 - **Travail.** Déplacer et adapter uniquement les fichiers listés. Créer `features/<nom>/index.ts`. Brancher le nouveau code derrière le flag (l'ancien reste le défaut). Produire une analyse des manques potentiels : cas non couverts, tests absents, écarts avec la doc ou la carto, TODOs assumés.
-- **Sorties.** Code sur `refactor/feature-<nom>`, `features/<nom>/MANQUES.md` (ou section équivalente dans le rapport), tests ciblés lancés sur les fichiers touchés.
+- **Sorties.** Code sur `refactor/feature-<nom>`, `features/<nom>/MANQUES.md` (ou section équivalente dans le rapport), tests ciblés lancés sur les fichiers touchés. Le sous-agent ne commit pas : l'orchestrateur commit. La PR s'ouvre quand la boucle est verte, sans merge.
 - **Critères d'arrêt.** Liste fermée respectée, ancien chemin intact quand le flag est éteint, manques documentés, prêt pour l'Architecte. Si le compilateur exige d'ouvrir un fichier hors liste : le signaler, ne pas élargir en silence.
 
 #### 3.b Architecte
 
 - **Rôle.** Vérifier les frontières d'architecture. Le premier verdict est automatique : hook `dependency-cruiser`.
 - **Entrées.** Branche de la feature, `.dependency-cruiser.js`, rapport du hook, `carto/features.md`.
-- **Travail.** Lire le verdict du hook, confirmer l'absence d'imports croisés, l'absence d'import profond hors index, le sens des dépendances, et la surface publique de l'index. Ne pas réécrire la feature, seulement diagnostiquer et renvoyer au Builder si besoin.
+- **Travail.** L'orchestrateur (modèle du fil) lit le verdict du hook, confirme l'absence d'imports croisés, l'absence d'import profond hors index, le sens des dépendances, et la surface publique de l'index. Pas un sous-agent Composer, pas en parallèle du Builder. Ne pas réécrire la feature, seulement diagnostiquer et renvoyer au Builder si besoin.
 - **Sorties.** Rapport d'architecture (OK ou liste d'infractions avec fichiers).
 - **Critères d'arrêt.** Hook vert et revue des frontières OK, alors passage au Fonctionnel. Sinon, renvoi au Builder (tours 1 à 3). Au-delà, rapport à l'orchestrateur, qui pose `AskQuestion` (blocage après 3 tours).
 
@@ -327,7 +346,7 @@ Pour chaque feature, trois sous-agents se relaient. Un écart renvoie au Builder
 
 - **Rôle.** Confirmer que le besoin utilisateur est toujours couvert.
 - **Entrées.** Parcours E2E de la feature dans la carto, commandes de test ciblées, état du flag (éteint = ancien comportement, allumé = nouveau).
-- **Travail.** Lancer les E2E concernés (et les tests unitaires listés). Vérifier que chaque parcours de la carto existe encore. Comparer avec `MANQUES.md`. Ne pas ajouter de features.
+- **Travail.** `verificateur-tests` lance les E2E concernés et les tests unitaires listés (brief : ces commandes seulement). L'orchestrateur vérifie que chaque parcours de la carto existe encore et compare avec `MANQUES.md`. Ne pas ajouter de features. Pas en parallèle du Builder.
 - **Sorties.** Verdict fonctionnel, logs ou références des tests, écarts restants.
 - **Critères d'arrêt.** E2E verts et parcours conformes à la carto, avec le flag allumé, et non-régression avec le flag éteint. Sinon, renvoi au Builder (tours 1 à 3). Au-delà, rapport à l'orchestrateur, qui pose `AskQuestion` (blocage après 3 tours).
 
@@ -360,7 +379,7 @@ Ne pas créer la variable d'environnement en production. La documenter dans la P
 - Aucune migration en production, aucune variable d'environnement créée en production.
 - Ne pas partir de `main` si la branche de travail convenue est `preview`. La branche d'intégration s'appelle `refactor/feature-driven`.
 - Briefs courts, listes de fichiers fermées, pas d'exploration large, pas de nouveau dépôt, pas d'installation de MCP pour cette skill.
-- Les zones qui se chevauchent restent séquentielles. Le Shared passe avant le parallèle.
+- Les zones qui se chevauchent restent séquentielles. Le Shared passe avant le parallèle. Deux features en parallèle au plus, sauf listes de fichiers disjointes.
 
 ## Brief type d'un sous-agent (une page)
 
@@ -397,7 +416,8 @@ Aucun, sauf ceux déjà nécessaires au dépôt (aucun à installer).
 [Ceux du rôle, plus le plafond de 3 tours.]
 
 ## Format de rapport
-- Fichiers touchés
+10 lignes maximum :
+- Fichiers touchés (liste)
 - Verdict (OK / écarts)
 - Manques potentiels
 - Tests lancés et résultat

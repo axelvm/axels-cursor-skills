@@ -2,6 +2,24 @@
 
 Charge cette référence avant chaque délégation.
 
+## Modèle et volume
+
+Le fil principal garde les gates et la relecture. Invoque le sous-agent
+par son nom, sans modèle dans l'appel.
+
+- Fichier dans le dépôt : `explorateur-lecture-seule`.
+- Artefact texte borné : `implementeur-cible`.
+- MCP CAO : pas ces fichiers. Ne pas inventer un champ `model`. Si aucun
+  fichier `.cursor/agents/` ne porte ce rôle, le dire dans le compte
+  rendu (« modèle non épinglé »). Le pin documenté reste le frontmatter
+  `model: composer-2.5[fast=false]`.
+
+Compte rendu : environ 10 lignes, avec la liste des fichiers, puis
+`status`, `output_path`, `sha256`, `assumptions`, `warnings`, `errors`.
+
+Deux sous-agents en parallèle au plus. Au-delà, seulement des sorties
+sur des chemins disjoints, sans modification de la source canonique.
+
 ## Règles d'isolation
 
 - Crée un sous-agent distinct par responsabilité.
@@ -174,6 +192,8 @@ BOM + CONTROLS + VISUALS → NOTICE_AGENT
 BOM + CONTROLS + VISUALS → PRODUCT_COPY → MARKETPLACE_PACKAGE
 ```
 
-`BOM`, `CONTROLS` et `VISUALS` peuvent être parallèles après exports figés.
+`BOM`, `CONTROLS` et `VISUALS` n'écrivent pas la source canonique.
+Deux sous-agents à la fois. Le troisième attend, sauf chemins de
+sortie déjà disjoints. Les scripts ne comptent pas dans ce plafond.
 `NOTICE_AGENT` et `PRODUCT_COPY` attendent leurs entrées respectives. Le paquet
 marketplace attend tous ses composants.
