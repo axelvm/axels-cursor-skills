@@ -90,7 +90,8 @@ Possible seulement si :
 - l'échec d'une tâche ne rend pas le travail de l'autre inutile.
 
 Typiquement, après `GATE_MODEL`, BOM, rendus techniques et préparation du PDF
-peuvent être parallèles. Exports géométriques et contrôle de ces exports restent
+ont des sorties disjointes. Deux sous-agents à la fois ; un troisième
+seulement dans ce cas. Exports géométriques et contrôle de ces exports restent
 séquentiels.
 
 ## Budget et arrêt

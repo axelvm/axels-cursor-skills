@@ -49,12 +49,44 @@ Langue du chat. Docs, code, commits : prose normale.
 Ne charge pas `caveman-setup`, `caveman-discover`, `caveman-compress`.
 Pendant ce workflow :
 
-1. **Localiser** (tokens CSS, composants, Figma key) : `Task`
-   `explore`, contrat `caveman-explore` (`chemin:START-END  raison`).
-   Pas de dump du repo dans le fil.
+1. **Localiser** (tokens CSS, composants, Figma key) : sous-agent
+   `explorateur-lecture-seule` (section Sous-agents), contrat
+   `caveman-explore` (`chemin:START-END  raison`). Pas de dump du
+   repo dans le fil.
 2. **Références** : uniquement inspiration, creation, figma ou
    developpement selon la phase.
 3. **Chat** : voix caveman, une ligne entre les outils.
+
+## Sous-agents (coût)
+
+Le brief, les gates, le plan et la relecture Figma restent dans ce
+fil (modèle du fil). L'exploration et le code mécanique partent sur
+Composer.
+
+Fichiers : `.cursor/agents/` de ce dépôt, ou `~/.cursor/agents/` après
+`scripts/install.sh`. Invoque par le nom (« Utilise le sous-agent
+`explorateur-lecture-seule` »). Ne nomme pas de modèle dans l'appel.
+Le frontmatter `model: composer-2.5[fast=false]` est le mécanisme
+documenté. Pas de champ `model` sur Task : la doc ne le donne pas
+comme épinglage fiable. Un modèle nommé à l'appel peut écraser le
+fichier.
+
+| Moment | Sous-agent |
+| --- | --- |
+| Localiser tokens, composants | `explorateur-lecture-seule` |
+| BUILD, fichiers du plan validé | `implementeur-cible`, un seul |
+| Typecheck / lint / tests de ces fichiers | `verificateur-tests`, après |
+
+Brief fermé : objectif, fichiers autorisés, fichiers interdits (tout
+le reste). Pas d'exploration hors liste. Compte rendu : 10 lignes
+maximum, avec la liste des fichiers. La comparaison au Figma reste
+ici.
+
+Pas de parallèle sur les mêmes fichiers. Deux sous-agents seulement
+si les listes sont disjointes, jamais plus de deux.
+
+Sous-agent nommé absent : même brief dans le prompt, ligne « modèle
+non épinglé (fichier absent) ». Ne pas inventer de champ.
 
 ## Inputs (à collecter dès INIT)
 
@@ -240,6 +272,10 @@ Montre le plan. Appelle `AskQuestion` :
 ## Phase BUILD
 
 Après le bouton « Valider le plan » seulement. Suis les règles de [references/developpement.md](references/developpement.md).
+
+Le code des fichiers listés dans le plan passe par `implementeur-cible`,
+puis `verificateur-tests` (section Sous-agents). Pas en parallèle. Tu
+relis le résultat contre le Figma validé.
 
 ## Phase DONE
 

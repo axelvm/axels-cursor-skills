@@ -16,7 +16,16 @@ Dépôt des skills et commandes Cursor personnelles. Un plugin par workflow, ins
 
 Les documents produits vont toujours dans **le projet courant** (`docs/features/…`, `docs/designs/…`, `docs/etudes/…`, `docs/modeles-3d/…`), jamais dans ce dépôt. `instanciate-website` crée le site dans `~/dev/<slug>`.
 
-Tokens : à l’invocation, chaque skill active `/caveman` (lis `~/.agents/skills/caveman/SKILL.md`, chat terse jusqu’à « stop caveman »). Localiser le code via `Task` `explore` (contrat `caveman-explore` : `path:line` seulement) et ne charger que la référence de la phase. Docs/code/commits restent en prose normale. `AskQuestion` en phrases. Pas de `caveman-compress` sur ces fichiers. Si `cavecrew` est installé, l’investigator remplace un dump Explore.
+Tokens : à l’invocation, chaque skill active `/caveman` (lis `~/.agents/skills/caveman/SKILL.md`, chat terse jusqu’à « stop caveman »). Localiser le code via le sous-agent `explorateur-lecture-seule` (contrat `caveman-explore` : `path:line` seulement) et ne charger que la référence de la phase. L’écriture mécanique passe par `implementeur-cible`, les tests ciblés par `verificateur-tests`, la collecte d’études par `chercheur-sources`. Le modèle du fil garde les gates et la relecture. Deux sous-agents en parallèle au plus, sauf fichiers vraiment disjoints. Docs/code/commits restent en prose normale. `AskQuestion` en phrases. Pas de `caveman-compress` sur ces fichiers. Si `cavecrew` est installé, l’investigator remplace un dump Explore.
+
+Sous-agents (modèle épinglé dans le fichier, `composer-2.5[fast=false]`) :
+
+```text
+~/.cursor/agents/explorateur-lecture-seule.md → …/.cursor/agents/explorateur-lecture-seule.md
+~/.cursor/agents/implementeur-cible.md        → …/.cursor/agents/implementeur-cible.md
+~/.cursor/agents/verificateur-tests.md        → …/.cursor/agents/verificateur-tests.md
+~/.cursor/agents/chercheur-sources.md         → …/.cursor/agents/chercheur-sources.md
+```
 
 ## Install sur tes machines
 
@@ -43,11 +52,12 @@ Le script crée des liens :
 ~/.cursor/commands/refactor-feature-driven.md → …/refactor-feature-driven/commands/refactor-feature-driven.md
 ~/.cursor/commands/carto-projet.md → …/carto-projet/commands/carto-projet.md
 ~/.cursor/commands/modelisation-3d-fdm.md → …/modelisation-3d-fdm/commands/modelisation-3d-fdm.md
+~/.cursor/agents/*.md                    → …/.cursor/agents/*.md
 ```
 
 Un fichier déjà présent est déplacé vers `~/.cursor/skill-backups/` avant le lien. Relance `./scripts/install.sh` après un `git pull` : les liens restent valides.
 
-Cloud Agents : Settings → Agents → **Sync Skills for Cloud Agents** (copie `~/.cursor/skills/`).
+Cloud Agents : Settings → Agents → **Sync Skills for Cloud Agents** (copie `~/.cursor/skills/`). Les Cloud Agents hébergés ne lisent pas `~/.cursor/agents/` : pour épingler le modèle, les quatre fichiers doivent être dans le `.cursor/agents/` du dépôt ouvert.
 
 ## Install ailleurs (collègue ou un projet)
 

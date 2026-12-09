@@ -50,8 +50,9 @@ Pendant ce workflow :
 
 1. **Références** : uniquement le fichier de la phase (cadrage,
    sous-agents, fabricabilite, livrables, marketplace, observabilite).
-2. **Sous-agents** : contexte minimal déjà prévu. Rapport = chemins +
-   empreintes + erreurs, pas de prose (même idée que `caveman-explore`).
+2. **Sous-agents** : contexte minimal déjà prévu. Rapport ≈ 10 lignes,
+   chemins + empreintes + erreurs, pas de prose (même idée que
+   `caveman-explore`). Voir « Modèle des sous-agents ».
 3. **MCP** : n'appelle que le moteur retenu. Pas de second moteur « pour
    comparer ».
 4. **Chat** : voix caveman, une ligne entre les outils.
@@ -162,6 +163,36 @@ Découvre les MCP disponibles, mais n'appelle que le moteur approuvé.
 
 Si le MCP retenu est absent, arrête avec `E_MCP_UNAVAILABLE` et indique le
 serveur attendu. N'improvise pas une automatisation d'interface.
+
+## Modèle des sous-agents
+
+L'orchestrateur garde les gates, le routage et la relecture du paquet
+(modèle du fil). Le travail borné part sur Composer.
+
+Mécanisme documenté : invoquer un sous-agent par son nom, sans nommer
+de modèle dans l'appel. Le champ `model` du fichier
+`.cursor/agents/<nom>.md` (ou `~/.cursor/agents/` après
+`scripts/install.sh`) épingle le modèle. Valeur utilisée ici :
+`composer-2.5[fast=false]`. Pas de champ `model` sur Task. Un modèle
+nommé à l'appel peut écraser le fichier.
+
+| Moment | Sous-agent |
+| --- | --- |
+| Retrouver un fichier du projet | `explorateur-lecture-seule`, un seul |
+| Écrire un artefact texte listé (spec, BOM si pas un script, notice source, fiche) | `implementeur-cible` |
+| MCP Blender ou Fusion | pas ces trois fichiers : brief fermé, un seul, et ligne « modèle non épinglé » s'il n'y a pas de fichier `.cursor/agents/` à son nom |
+
+`verificateur-tests` ne remplace pas un contrôle mesh. Les scripts
+déterministes restent des scripts.
+
+Brief fermé : fichiers du contrat, interdiction d'explorer hors de ces
+chemins. Compte rendu : environ 10 lignes, liste des fichiers lus et
+écrits, `status`, `output_path`, empreinte, hypothèses, erreurs.
+
+Deux sous-agents en parallèle au plus. Un troisième seulement si les
+sorties sont des chemins disjoints et qu'aucun ne modifie la source
+canonique. Jamais deux sur le même fichier. Sous-agent nommé absent :
+même brief, ligne « modèle non épinglé (fichier absent) ».
 
 ## Orchestration par sous-agents
 
@@ -313,8 +344,9 @@ les couches critiques. Une géométrie fonctionnelle perdue est bloquante.
 
 ## Phase POST_EXPORT
 
-À partir des exports figés, lance en parallèle seulement les tâches
-indépendantes :
+À partir des exports figés, lance seulement les tâches indépendantes.
+Deux sous-agents en même temps au plus. Un troisième seulement si son
+chemin de sortie est disjoint et qu'il ne touche pas la source canonique.
 
 - génération de la BOM ;
 - contrôles FDM, STL et 3MF ;
